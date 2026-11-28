@@ -6,7 +6,7 @@ The expected numbers come from the counts Create_kg.py prints.
 import pytest
 from neo4j.exceptions import ClientError
 
-from assistant import config, graph
+from assistant import graph
 
 NODES = {'Driver': 861, 'Constructor': 212, 'Circuit': 77, 'Season': 75, 'Status': 139,
          'Race': 1125, 'Result': 26759, 'Qualifying': 10494, 'PitStop': 11371}
@@ -54,16 +54,31 @@ def test_uniqueness_constraints_are_there():
     assert set(KEYS.items()) <= found
 
 
-def test_app_connection_refuses_writes():
-    # graph.run opens a READ transaction, so the server must reject this CREATE
+# one of each kind of write; the patterns only touch a label that does not exist,
+# so even if the server let one through, no MS2 data would change
+WRITES = {
+    'create': 'CREATE (n:WriteProbe)',
+    'merge': 'MERGE (n:WriteProbe {id: 1})',
+    'set': 'MATCH (n:WriteProbe) SET n.x = 1',
+    'delete': 'MATCH (n:WriteProbe) DETACH DELETE n',
+    'remove': 'MATCH (n:WriteProbe) REMOVE n.x',
+    'schema': 'CREATE INDEX write_probe IF NOT EXISTS FOR (n:WriteProbe) ON (n.x)',
+    'procedure': "CALL db.createLabel('WriteProbe')",
+}
+
+
+@pytest.mark.parametrize('cypher', WRITES.values(), ids=WRITES.keys())
+def test_server_refuses_every_kind_of_write(cypher):
+    # graph.run opens a READ transaction, so Neo4j itself must refuse the write
     with pytest.raises(ClientError) as error:
-        graph.run('CREATE (n:WriteProbe) RETURN n')
+        graph.run(cypher)
     assert error.value.code == 'Neo.ClientError.Statement.AccessMode'   # refused by the server, not a typo
 
-    # double check with a separate write session that nothing was created; clean up if it was
-    with graph.get_driver().session(database=config.NEO4J_DATABASE) as s:
-        created = s.run('MATCH (n:WriteProbe) DETACH DELETE n RETURN count(n) AS c').single()['c']
-    assert created == 0
+
+def test_nothing_was_written_by_the_probes():
+    # checked with a read query only; the tests never open a write transaction
+    assert 'WriteProbe' not in graph.run('CALL db.labels() YIELD label RETURN collect(label) AS l')[0]['l']
+    assert 'write_probe' not in [r['name'] for r in graph.run('SHOW INDEXES YIELD name RETURN name')]
 
 
 def test_parameters_are_passed_not_pasted():
