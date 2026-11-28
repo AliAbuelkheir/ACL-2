@@ -41,6 +41,16 @@ A Streamlit assistant that answers Formula 1 questions from the Milestone 2 Neo4
 
 If the language model cannot be reached, the app shows "API connection error" and the facts read straight from the graph (or the explanation built from the numbers).
 
+### Usability review (developer heuristic evaluation)
+
+The interface was reviewed by the developers against Nielsen's 10 usability heuristics, using screenshots of the running app (`docs/screenshots/`) and seven representative tasks: asking a first question, a follow-up, comparing two models, inspecting the trace, requesting a prediction, correcting an invalid input, and reading the SHAP/LIME explanation. **This was a heuristic evaluation by the developers, not user testing: no outside users took part.** It found 13 problems (1 critical, 8 major, 3 minor, 1 cosmetic), all fixed; for example, a new manual prediction showed the previous driver's values, irrelevant data notes appeared on answers, LIME showed internal variable names, and an edited field still looked like a default until the next submit.
+
+Remaining minor limitations:
+
+- In the subgraph drawing, labels of nodes that sit close together can overlap; the node and edge tables below it give the exact content.
+- The prediction explanation takes about 10 seconds (a spinner is shown), because the model writes a longer text.
+- The layout was checked at desktop width only.
+
 ## The MS1 model is loaded, never trained
 
 `notebooks/00_export_ms1_model.ipynb` repeats the Milestone 1 v2 steps once and saves the logistic regression, its preprocessing (feature order, train medians, mean, std) and the decision threshold (0.2677, reported as 0.268 in MS1; the exact stored value is used) to `models/`. It stops if the threshold or the validation/test scores differ from Milestone 1. The app only loads these files; it never calls `fit`.

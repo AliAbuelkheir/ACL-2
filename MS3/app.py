@@ -122,10 +122,8 @@ def sidebar():
         models = list(llm.MODELS)
         if st.session_state.view == CHAT:
             st.markdown('**Compare two language models**')
-            st.selectbox('Left answer', models, index=models.index(llm.DEFAULT_MODELS[0]), key='model_a',
-                         format_func=model_label)
-            st.selectbox('Right answer', models, index=models.index(llm.DEFAULT_MODELS[1]), key='model_b',
-                         format_func=model_label)
+            model_picker('Left answer', 'model_a', llm.DEFAULT_MODELS[0])
+            model_picker('Right answer', 'model_b', llm.DEFAULT_MODELS[1])
             if st.session_state.model_a == st.session_state.model_b:
                 st.warning('Both sides use the same model. Pick two different ones to compare them.')
             st.divider()
@@ -136,11 +134,22 @@ def sidebar():
                 st.rerun()
         else:
             st.markdown('**Explanation**')
-            st.selectbox('Language model that explains the prediction', models,
-                         index=models.index(llm.DEFAULT_MODELS[0]), key='explain_model', format_func=model_label)
+            model_picker('Language model that explains the prediction', 'explain_model', llm.DEFAULT_MODELS[0])
             if st.button('Start a new manual prediction', width='stretch'):
                 start_manual_prediction()
                 st.rerun()
+
+
+def model_picker(label, key, default):
+    """A model selectbox that remembers its choice when the other view is open.
+
+    Streamlit forgets a widget's value while the widget is not on screen, so the
+    choice is also kept under 'chosen_<key>', which Streamlit never clears.
+    """
+    models = list(llm.MODELS)
+    chosen = st.session_state.get('chosen_' + key, default)
+    st.selectbox(label, models, index=models.index(chosen), key=key, format_func=model_label)
+    st.session_state['chosen_' + key] = st.session_state[key]
 
 
 def show_cache():
@@ -184,7 +193,7 @@ def chat_view():
 
 def process(message):
     st.session_state.history.append({'role': 'user', 'text': message})
-    models = [st.session_state.model_a, st.session_state.model_b]
+    models = [st.session_state.chosen_model_a, st.session_state.chosen_model_b]
     with st.status('Working on your question...', expanded=False) as status:
         turn = pipeline.handle(st.session_state.session, message, models,
                                progress=lambda text: status.update(label=text))
@@ -397,7 +406,7 @@ def run_prediction(context, values):
         info = context['info'] or {'driver': 'This driver', 'race': 'this race', 'circuit_id': None, 'date': None}
         facts = predictor.supporting_facts(context['driver_id'], context['team'], info['circuit_id'], info['date']) \
             if context['driver_id'] is not None else []
-        model = st.session_state.get('explain_model', llm.DEFAULT_MODELS[0])
+        model = st.session_state.get('chosen_explain_model', llm.DEFAULT_MODELS[0])
         explanation = explain.explain(info, prediction, contributions, base, facts, model)
         lime = predictor.lime_weights(values).as_list()   # kept as data; the chart is drawn fresh each time
     st.session_state.prediction_result = {'prediction': prediction, 'contributions': contributions, 'base': base,

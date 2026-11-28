@@ -172,6 +172,20 @@ def test_choosing_other_models_changes_the_panels(fake):
     assert [a['model'] for a in last_turn(at)['answers']] == ['allam-2-7b', llm.DEFAULT_MODELS[1]]
 
 
+def test_model_choices_survive_switching_views(fake):
+    at = open_app()
+    at.selectbox(key='model_a').set_value('allam-2-7b').run()
+    at.selectbox(key='model_b').set_value('openai/gpt-oss-20b').run()
+    at.radio[0].set_value('Podium prediction').run()
+    at.selectbox(key='explain_model').set_value('qwen/qwen3.8-27b').run()
+    at.radio[0].set_value('Chat assistant').run()
+    assert (at.selectbox(key='model_a').value, at.selectbox(key='model_b').value) == ('allam-2-7b', 'openai/gpt-oss-20b')
+    at = ask(at, 'How many podiums did Leclerc get in 2022?')
+    assert [a['model'] for a in last_turn(at)['answers']] == ['allam-2-7b', 'openai/gpt-oss-20b']
+    at.radio[0].set_value('Podium prediction').run()
+    assert at.selectbox(key='explain_model').value == 'qwen/qwen3.8-27b'
+
+
 # ---------- chat -> prediction, editing, invalid values ----------
 
 def test_prediction_request_opens_the_prefilled_prediction_view(fake):
