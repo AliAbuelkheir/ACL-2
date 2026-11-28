@@ -1,0 +1,73 @@
+question,label
+What was Lando Norris's tally of points in 2024?,driver_season_stats
+"In 2021, how many times did Pérez stand on the podium?",driver_season_stats
+Total victories for Sebastian Vettel across his career?,driver_season_stats
+How many Grands Prix did Ocon win in 2021?,driver_season_stats
+Number of races Hulkenberg entered between 2010 and 2020?,driver_season_stats
+Did Piastri score many points in 2023?,driver_season_stats
+Has Alonso ever won at Suzuka?,driver_circuit_record
+Average finishing position of Bottas at Sochi?,driver_circuit_record
+Russell's results at Interlagos before 2024,driver_circuit_record
+What has Ricciardo achieved at Albert Park?,driver_circuit_record
+How did Michael Schumacher fare at Magny-Cours?,driver_circuit_record
+Best finish for Gasly at Monza?,driver_circuit_record
+What fraction of Haas entries were classified between 2016 and 2020?,constructor_reliability
+Did Toro Rosso cars finish races reliably in 2015?,constructor_reliability
+Classified finish rate for Renault in 2019,constructor_reliability
+How many of Ferrari's starts ended classified in 1998?,constructor_reliability
+Was the Force India car dependable from 2010 to 2018?,constructor_reliability
+How often did Mercedes machinery fail to reach the flag in 2016?,constructor_reliability
+Total points collected by Ferrari in 2022?,constructor_season_stats
+How many victories did McLaren take in 1988?,constructor_season_stats
+Number of podiums for Williams in 1996?,constructor_season_stats
+Mercedes' haul of wins between 2014 and 2020?,constructor_season_stats
+What did Racing Point score in 2020?,constructor_season_stats
+How successful was Brawn in 2009?,constructor_season_stats
+"Between Vettel and Leclerc at Ferrari, who came out ahead more?",head_to_head
+Teammate battle: Ocon versus Gasly,head_to_head
+"Who had the upper hand, Button or Hamilton, at McLaren?",head_to_head
+Massa against Räikkönen in shared races,head_to_head
+Piastri against Norris: who finished in front more often?,head_to_head
+Webber vs Vettel record as teammates,head_to_head
+Winner of the 2005 Japanese Grand Prix?,race_result
+Who stood on the podium in Bahrain 2020?,race_result
+Which three drivers topped the 2011 Canadian Grand Prix?,race_result
+Who claimed victory at the 2022 Australian Grand Prix?,race_result
+Runner-up at the 2014 Abu Dhabi Grand Prix?,race_result
+How did the 1998 Monaco Grand Prix end?,race_result
+What country hosts the Baku circuit?,circuit_info
+How many Grands Prix has Spa staged?,circuit_info
+Where can I find Zandvoort?,circuit_info
+First and last years Imola hosted Formula 1?,circuit_info
+Which events have used the Albert Park track?,circuit_info
+Location of the Marina Bay circuit?,circuit_info
+Number of poles for Senna in 1988?,qualifying
+Which driver moved up furthest from his grid slot in the 2023 Brazilian Grand Prix?,qualifying
+Q3 appearances for Albon in 2023?,qualifying
+How many times did Russell qualify first in 2022?,qualifying
+Biggest climber from the starting grid at Baku 2018?,qualifying
+How frequently did Sainz make the final qualifying session in 2021?,qualifying
+Quickest pit stop of the 2019 Brazilian Grand Prix?,pit_stops
+Average stops per driver at the 2021 British Grand Prix?,pit_stops
+Shortest time in the pit lane at the 2022 Austrian Grand Prix?,pit_stops
+How many stops did teams typically make at the 2018 Monaco Grand Prix?,pit_stops
+Who had the best pit stop at Spa in 2023?,pit_stops
+Most pit stops by a single driver at the 2020 Hungarian Grand Prix?,pit_stops
+Size of the grid in 1977?,season_overview
+How many rounds made up the 2005 championship?,season_overview
+Number of teams entered in 2014?,season_overview
+How many different drivers took part in 1961?,season_overview
+Summarise the 2012 season calendar.,season_overview
+When did the 2022 season begin and end?,season_overview
+Who won the Champions League in 2020?,out_of_scope
+What's the capital of Australia?,out_of_scope
+How much is Lewis Hamilton worth?,out_of_scope
+What engine mode did Mercedes run in Monaco 2021?,out_of_scope
+Tell me a joke.,out_of_scope
+How many fans attended the 2023 British Grand Prix?,out_of_scope
+Forecast Leclerc's podium odds for the 2024 Monaco Grand Prix.,podium_prediction
+Do you think Norris will be on the podium at Silverstone 2024?,podium_prediction
+What's the probability that Russell finishes top three in Las Vegas 2024?,podium_prediction
+Give me a podium prediction for Pérez at the 2024 Mexico City Grand Prix.,podium_prediction
+Is Sainz going to finish on the podium at the 2024 Italian Grand Prix?,podium_prediction
+How likely is a podium for Alonso at Jeddah 2023?,podium_prediction

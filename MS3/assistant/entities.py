@@ -251,6 +251,32 @@ def extract(message):
     return found
 
 
+# ---------- masking, for the embedding classifier ----------
+
+def mask(message):
+    """Replace names with neutral words: 'Leclerc podiums at Monza in 2022' -> 'the driver podiums at the circuit in the year'.
+
+    Without this, sentence embeddings group questions by the names they share
+    instead of by what they ask (see notebooks/01_intent_eval.ipynb).
+    """
+    names = lookups()
+    text = norm(message)
+    text = re.sub(r'\b' + YEAR + r'\b', 'the year', text)
+    # pronouns point back to a driver or team, so they are masked the same way as names
+    text = re.sub(r'\b(he|him)\b', 'the driver', text)
+    text = re.sub(r'\bhis\b', 'the driver s', text)
+    text = re.sub(r'\b(they|them|their)\b', 'the team', text)
+    groups = [(names['gp_names'], 'the race'), (names['circuit_names'], 'the circuit'),
+              (names['driver_full'], 'the driver'), (names['team_names'], 'the team'),
+              (names['driver_surname'], 'the driver')]
+    for keys, placeholder in groups:
+        for key in sorted(keys, key=len, reverse=True):
+            if key in ('the', 'the year'):
+                continue
+            text = re.sub(r'\b' + re.escape(key) + r'\b', placeholder, text)
+    return re.sub(r'\b(the )+the\b', 'the', text)   # "the the year" -> "the year"
+
+
 # ---------- helpers for session.py ----------
 
 def label(kind, entity_id):
