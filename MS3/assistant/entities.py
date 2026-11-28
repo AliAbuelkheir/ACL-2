@@ -75,8 +75,9 @@ def find(key, text):
 
 
 def blank(key, text):
-    """Remove a matched name, so it is not matched a second time as something else."""
-    return re.sub(r'\b' + re.escape(key) + r'\b', ' ', text, count=1)
+    """Remove every copy of a matched name, so it is not matched again as something else
+    (a second "Lewis Hamilton" must not become the drivers "Lewis" and "Hamilton")."""
+    return re.sub(r'\b' + re.escape(key) + r'\b', ' ', text)
 
 
 # ---------- the names, loaded once from the graph ----------

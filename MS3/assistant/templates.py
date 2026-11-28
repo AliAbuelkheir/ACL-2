@@ -82,7 +82,8 @@ WITH c, count(r) AS entries, sum(CASE WHEN ''' + CLASSIFIED + ''' THEN 1 ELSE 0 
 RETURN c.constructor_name AS constructor,
        entries,
        classified,
-       round(toFloat(classified) / entries, 3) AS reliability
+       round(toFloat(classified) / entries, 3) AS reliability,
+       round(100.0 * classified / entries, 1) AS reliability_percent
 ''',
     },
 
