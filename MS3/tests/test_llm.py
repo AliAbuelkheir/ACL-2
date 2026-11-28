@@ -148,6 +148,41 @@ def test_caveats_follow_the_seasons_the_rows_really_cover():
     assert caveats.caveats_for('driver_season_stats', {'year_from': 1950, 'year_to': 2024}, rows) == [caveats.SPRINT]
 
 
+# ---------- the faithfulness guard (stage 10 improvement) ----------
+
+class ScriptedAPI:
+    """Returns the given replies in order and remembers the prompts it got."""
+    def __init__(self, replies):
+        self.replies, self.prompts = list(replies), []
+
+    def __call__(self, model, system, user, max_tokens=400):
+        self.prompts.append(user)
+        return self.replies.pop(0), 100, 20
+
+
+def test_unsupported_name_gets_one_retry_naming_it(monkeypatch):
+    api = ScriptedAPI(['Charles Leclerc took 11 podiums for Sauber in 2022.', 'Charles Leclerc took 11 podiums in 2022.'])
+    monkeypatch.setattr(llm, 'call_model', api)
+    out = llm.answer(QUESTION, 'driver_season_stats', ENTITIES, LECLERC_2022, MODELS[0])
+    assert out['retried'] and out['source'] == 'model' and 'Sauber' not in out['answer']
+    assert 'NOT in the results: Sauber' in api.prompts[1]
+    assert 'Sauber' in out['first_draft']
+
+
+def test_still_unfaithful_after_the_retry_shows_the_plain_reading(monkeypatch):
+    monkeypatch.setattr(llm, 'call_model', ScriptedAPI(['Leclerc took 12 podiums.', 'Leclerc took 13 podiums.']))
+    out = llm.answer(QUESTION, 'driver_season_stats', ENTITIES, LECLERC_2022, MODELS[0])
+    assert out['source'] == 'fallback (unsupported content)' and 'podiums: 11' in out['answer']
+    assert out['error'] is None   # not an API failure, so no "API connection error"
+
+
+def test_faithful_answer_is_not_retried(monkeypatch):
+    api = ScriptedAPI(['Charles Leclerc took 11 podiums in 2022.'])
+    monkeypatch.setattr(llm, 'call_model', api)
+    out = llm.answer(QUESTION, 'driver_season_stats', ENTITIES, LECLERC_2022, MODELS[0])
+    assert not out['retried'] and len(api.prompts) == 1
+
+
 # ---------- the grounding checker ----------
 
 def test_checker_accepts_a_faithful_correct_answer():

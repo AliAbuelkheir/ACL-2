@@ -97,6 +97,7 @@ def explain(info, prediction, contributions, base, facts, model):
     start = time.perf_counter()
     try:
         text, result['input_tokens'], result['output_tokens'] = llm.call_model(model, system, user, MAX_TOKENS)
+        result['first_draft'] = text   # kept for the evaluation: how often the first draft is causal
         if causal_phrases(text):
             result['retried'] = True
             text, _, _ = llm.call_model(model, system, user + RETRY_NOTE, MAX_TOKENS)

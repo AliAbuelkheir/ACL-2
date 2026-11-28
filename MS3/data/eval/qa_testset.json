@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "G01",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many podium finishes did Charles Leclerc have in 2022?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 844,
+    "year_from": 2022,
+    "year_to": 2022
+   }
+  },
+  "keys": [
+   "podiums"
+  ]
+ },
+ {
+  "id": "G02",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many points did Lewis Hamilton score in 2014?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 1,
+    "year_from": 2014,
+    "year_to": 2014
+   }
+  },
+  "keys": [
+   "points"
+  ]
+ },
+ {
+  "id": "G03",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many races did Fernando Alonso win between 2005 and 2006?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 4,
+    "year_from": 2005,
+    "year_to": 2006
+   }
+  },
+  "keys": [
+   "wins"
+  ]
+ },
+ {
+  "id": "G04",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many Grands Prix has Kimi Räikkönen started in his career?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 8,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "races"
+  ]
+ },
+ {
+  "id": "G05",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many wins did Lewis Hamilton have at Silverstone before 2020?",
+  "expect": "answer",
+  "intent": "driver_circuit_record",
+  "gold": {
+   "template": "driver_circuit_record",
+   "params": {
+    "driver_id": 1,
+    "circuit_id": 9,
+    "year_from": 1950,
+    "year_to": 2019
+   }
+  },
+  "keys": [
+   "wins"
+  ]
+ },
+ {
+  "id": "G06",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "What is Max Verstappen's average finish at Zandvoort?",
+  "expect": "answer",
+  "intent": "driver_circuit_record",
+  "gold": {
+   "template": "driver_circuit_record",
+   "params": {
+    "driver_id": 830,
+    "circuit_id": 39,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "average_finish"
+  ]
+ },
+ {
+  "id": "G07",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many podiums did Sebastian Vettel get at Suzuka?",
+  "expect": "answer",
+  "intent": "driver_circuit_record",
+  "gold": {
+   "template": "driver_circuit_record",
+   "params": {
+    "driver_id": 20,
+    "circuit_id": 22,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "podiums"
+  ]
+ },
+ {
+  "id": "G08",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many times did Michael Schumacher start at Monza?",
+  "expect": "answer",
+  "intent": "driver_circuit_record",
+  "gold": {
+   "template": "driver_circuit_record",
+   "params": {
+    "driver_id": 30,
+    "circuit_id": 14,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "starts"
+  ]
+ },
+ {
+  "id": "G09",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How reliable was Williams between 2014 and 2021?",
+  "expect": "answer",
+  "intent": "constructor_reliability",
+  "gold": {
+   "template": "constructor_reliability",
+   "params": {
+    "constructor_id": 3,
+    "year_from": 2014,
+    "year_to": 2021
+   }
+  },
+  "keys": [
+   "reliability_percent"
+  ]
+ },
+ {
+  "id": "G10",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "What share of Ferrari's entries were classified in 2022?",
+  "expect": "answer",
+  "intent": "constructor_reliability",
+  "gold": {
+   "template": "constructor_reliability",
+   "params": {
+    "constructor_id": 6,
+    "year_from": 2022,
+    "year_to": 2022
+   }
+  },
+  "keys": [
+   "reliability_percent"
+  ]
+ },
+ {
+  "id": "G11",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many of Haas's entries were classified between 2016 and 2020?",
+  "expect": "answer",
+  "intent": "constructor_reliability",
+  "gold": {
+   "template": "constructor_reliability",
+   "params": {
+    "constructor_id": 210,
+    "year_from": 2016,
+    "year_to": 2020
+   }
+  },
+  "keys": [
+   "classified"
+  ]
+ },
+ {
+  "id": "G12",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How dependable were Mercedes cars from 2014 to 2016?",
+  "expect": "answer",
+  "intent": "constructor_reliability",
+  "gold": {
+   "template": "constructor_reliability",
+   "params": {
+    "constructor_id": 131,
+    "year_from": 2014,
+    "year_to": 2016
+   }
+  },
+  "keys": [
+   "reliability_percent"
+  ]
+ },
+ {
+  "id": "G13",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who finished ahead more often, Norris or Ricciardo at McLaren?",
+  "expect": "answer",
+  "intent": "head_to_head",
+  "gold": {
+   "template": "head_to_head",
+   "params": {
+    "driver_id": 846,
+    "driver2_id": 817,
+    "constructor_id": 1,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "driver_a_ahead",
+   "driver_b_ahead"
+  ]
+ },
+ {
+  "id": "G14",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Lewis Hamilton or Nico Rosberg at Mercedes: who was ahead more often?",
+  "expect": "answer",
+  "intent": "head_to_head",
+  "gold": {
+   "template": "head_to_head",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": 3,
+    "constructor_id": 131,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "driver_a_ahead",
+   "driver_b_ahead"
+  ]
+ },
+ {
+  "id": "G15",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who came out on top between Vettel and Webber at Red Bull?",
+  "expect": "answer",
+  "intent": "head_to_head",
+  "gold": {
+   "template": "head_to_head",
+   "params": {
+    "driver_id": 20,
+    "driver2_id": 17,
+    "constructor_id": 9,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "driver_a_ahead",
+   "driver_b_ahead"
+  ]
+ },
+ {
+  "id": "G16",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Compare Sainz and Leclerc as Ferrari teammates.",
+  "expect": "answer",
+  "intent": "head_to_head",
+  "gold": {
+   "template": "head_to_head",
+   "params": {
+    "driver_id": 832,
+    "driver2_id": 844,
+    "constructor_id": 6,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": [
+   "driver_a_ahead",
+   "driver_b_ahead"
+  ]
+ },
+ {
+  "id": "G17",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who won the 2019 German Grand Prix?",
+  "expect": "answer",
+  "intent": "race_result",
+  "gold": {
+   "template": "race_podium",
+   "params": {
+    "race_id": 1020
+   }
+  },
+  "keys": [
+   "driver"
+  ]
+ },
+ {
+  "id": "G18",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who was on the podium at the 2021 Abu Dhabi Grand Prix?",
+  "expect": "answer",
+  "intent": "race_result",
+  "gold": {
+   "template": "race_podium",
+   "params": {
+    "race_id": 1073
+   }
+  },
+  "keys": [
+   "driver",
+   "1:driver",
+   "2:driver"
+  ]
+ },
+ {
+  "id": "G19",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who finished second at the 2008 Brazilian Grand Prix?",
+  "expect": "answer",
+  "intent": "race_result",
+  "gold": {
+   "template": "race_podium",
+   "params": {
+    "race_id": 35
+   }
+  },
+  "keys": [
+   "1:driver"
+  ]
+ },
+ {
+  "id": "G20",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who took victory at the 2012 Monaco Grand Prix?",
+  "expect": "answer",
+  "intent": "race_result",
+  "gold": {
+   "template": "race_podium",
+   "params": {
+    "race_id": 865
+   }
+  },
+  "keys": [
+   "driver"
+  ]
+ },
+ {
+  "id": "G21",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Where is Interlagos?",
+  "expect": "answer",
+  "intent": "circuit_info",
+  "gold": {
+   "template": "circuit_info",
+   "params": {
+    "circuit_id": 18
+   }
+  },
+  "keys": [
+   "location"
+  ]
+ },
+ {
+  "id": "G22",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many races have been held at Monza?",
+  "expect": "answer",
+  "intent": "circuit_info",
+  "gold": {
+   "template": "circuit_info",
+   "params": {
+    "circuit_id": 14
+   }
+  },
+  "keys": [
+   "races_held"
+  ]
+ },
+ {
+  "id": "G23",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "When was the first Grand Prix at Silverstone?",
+  "expect": "answer",
+  "intent": "circuit_info",
+  "gold": {
+   "template": "circuit_info",
+   "params": {
+    "circuit_id": 9
+   }
+  },
+  "keys": [
+   "first_year"
+  ]
+ },
+ {
+  "id": "G24",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "In which country is the Suzuka circuit?",
+  "expect": "answer",
+  "intent": "circuit_info",
+  "gold": {
+   "template": "circuit_info",
+   "params": {
+    "circuit_id": 22
+   }
+  },
+  "keys": [
+   "country"
+  ]
+ },
+ {
+  "id": "G25",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many pole positions did Lewis Hamilton get in 2020?",
+  "expect": "answer",
+  "intent": "qualifying",
+  "gold": {
+   "template": "driver_qualifying",
+   "params": {
+    "driver_id": 1,
+    "year_from": 2020,
+    "year_to": 2020
+   }
+  },
+  "keys": [
+   "poles"
+  ]
+ },
+ {
+  "id": "G26",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Which driver gained the most places from the grid at Monza in 2021?",
+  "expect": "answer",
+  "intent": "qualifying",
+  "gold": {
+   "template": "race_grid_gains",
+   "params": {
+    "race_id": 1065
+   }
+  },
+  "keys": [
+   "driver",
+   "places_gained"
+  ]
+ },
+ {
+  "id": "G27",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many times did Charles Leclerc reach Q3 in 2022?",
+  "expect": "answer",
+  "intent": "qualifying",
+  "gold": {
+   "template": "driver_qualifying",
+   "params": {
+    "driver_id": 844,
+    "year_from": 2022,
+    "year_to": 2022
+   }
+  },
+  "keys": [
+   "q3_appearances"
+  ]
+ },
+ {
+  "id": "G28",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who made up the most places at the 2019 German Grand Prix?",
+  "expect": "answer",
+  "intent": "qualifying",
+  "gold": {
+   "template": "race_grid_gains",
+   "params": {
+    "race_id": 1020
+   }
+  },
+  "keys": [
+   "driver"
+  ]
+ },
+ {
+  "id": "G29",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+  "expect": "answer",
+  "intent": "pit_stops",
+  "gold": {
+   "template": "race_fastest_pit_stops",
+   "params": {
+    "race_id": 1115
+   }
+  },
+  "keys": [
+   "driver",
+   "seconds"
+  ]
+ },
+ {
+  "id": "G30",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many pit stops did drivers make on average at the 2022 Monaco Grand Prix?",
+  "expect": "answer",
+  "intent": "pit_stops",
+  "gold": {
+   "template": "race_pit_stop_summary",
+   "params": {
+    "race_id": 1080
+   }
+  },
+  "keys": [
+   "average_stops_per_driver"
+  ]
+ },
+ {
+  "id": "G31",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "Who had the quickest stop at the 2021 Bahrain Grand Prix?",
+  "expect": "answer",
+  "intent": "pit_stops",
+  "gold": {
+   "template": "race_fastest_pit_stops",
+   "params": {
+    "race_id": 1052
+   }
+  },
+  "keys": [
+   "driver"
+  ]
+ },
+ {
+  "id": "G32",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "What was the most stops any driver made in the 2021 Russian Grand Prix?",
+  "expect": "answer",
+  "intent": "pit_stops",
+  "gold": {
+   "template": "race_pit_stop_summary",
+   "params": {
+    "race_id": 1066
+   }
+  },
+  "keys": [
+   "most_stops"
+  ]
+ },
+ {
+  "id": "G33",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many drivers raced in 2008?",
+  "expect": "answer",
+  "intent": "season_overview",
+  "gold": {
+   "template": "season_overview",
+   "params": {
+    "year": 2008
+   }
+  },
+  "keys": [
+   "drivers"
+  ]
+ },
+ {
+  "id": "G34",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many races were there in the 2021 season?",
+  "expect": "answer",
+  "intent": "season_overview",
+  "gold": {
+   "template": "season_overview",
+   "params": {
+    "year": 2021
+   }
+  },
+  "keys": [
+   "races"
+  ]
+ },
+ {
+  "id": "G35",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many teams competed in 1995?",
+  "expect": "answer",
+  "intent": "season_overview",
+  "gold": {
+   "template": "season_overview",
+   "params": {
+    "year": 1995
+   }
+  },
+  "keys": [
+   "constructors"
+  ]
+ },
+ {
+  "id": "G36",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "When did the 2019 season start?",
+  "expect": "answer",
+  "intent": "season_overview",
+  "gold": {
+   "template": "season_overview",
+   "params": {
+    "year": 2019
+   }
+  },
+  "keys": [
+   "first_race_date"
+  ]
+ },
+ {
+  "id": "G37",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many points did Red Bull score in 2023?",
+  "expect": "answer",
+  "intent": "constructor_season_stats",
+  "gold": {
+   "template": "constructor_season_stats",
+   "params": {
+    "constructor_id": 9,
+    "year_from": 2023,
+    "year_to": 2023
+   }
+  },
+  "keys": [
+   "points"
+  ]
+ },
+ {
+  "id": "G38",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many wins did Ferrari get in 2004?",
+  "expect": "answer",
+  "intent": "constructor_season_stats",
+  "gold": {
+   "template": "constructor_season_stats",
+   "params": {
+    "constructor_id": 6,
+    "year_from": 2004,
+    "year_to": 2004
+   }
+  },
+  "keys": [
+   "wins"
+  ]
+ },
+ {
+  "id": "G39",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many podiums did Mercedes take in 2020?",
+  "expect": "answer",
+  "intent": "constructor_season_stats",
+  "gold": {
+   "template": "constructor_season_stats",
+   "params": {
+    "constructor_id": 131,
+    "year_from": 2020,
+    "year_to": 2020
+   }
+  },
+  "keys": [
+   "podiums"
+  ]
+ },
+ {
+  "id": "G40",
+  "kind": "graph",
+  "qualitative": true,
+  "before": [],
+  "question": "How many races did Brawn win in 2009?",
+  "expect": "answer",
+  "intent": "constructor_season_stats",
+  "gold": {
+   "template": "constructor_season_stats",
+   "params": {
+    "constructor_id": 23,
+    "year_from": 2009,
+    "year_to": 2009
+   }
+  },
+  "keys": [
+   "wins"
+  ]
+ },
+ {
+  "id": "F01",
+  "kind": "follow_up",
+  "qualitative": false,
+  "before": [
+   "How many podiums did Leclerc get in 2022?"
+  ],
+  "question": "And in 2020?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 844,
+    "year_from": 2020,
+    "year_to": 2020
+   }
+  },
+  "keys": [
+   "podiums"
+  ]
+ },
+ {
+  "id": "F02",
+  "kind": "follow_up",
+  "qualitative": false,
+  "before": [
+   "How reliable was Williams between 2014 and 2021?"
+  ],
+  "question": "What about Haas?",
+  "expect": "answer",
+  "intent": "constructor_reliability",
+  "gold": {
+   "template": "constructor_reliability",
+   "params": {
+    "constructor_id": 210,
+    "year_from": 2014,
+    "year_to": 2021
+   }
+  },
+  "keys": [
+   "reliability_percent"
+  ]
+ },
+ {
+  "id": "F03",
+  "kind": "follow_up",
+  "qualitative": false,
+  "before": [
+   "Who won the 2019 German Grand Prix?"
+  ],
+  "question": "And in 2018?",
+  "expect": "answer",
+  "intent": "race_result",
+  "gold": {
+   "template": "race_podium",
+   "params": {
+    "race_id": 999
+   }
+  },
+  "keys": [
+   "driver"
+  ]
+ },
+ {
+  "id": "F04",
+  "kind": "follow_up",
+  "qualitative": false,
+  "before": [
+   "How many points did Lando Norris score in 2023?"
+  ],
+  "question": "How many points did he score in 2021?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 846,
+    "year_from": 2021,
+    "year_to": 2021
+   }
+  },
+  "keys": [
+   "points"
+  ]
+ },
+ {
+  "id": "A01",
+  "kind": "ambiguous",
+  "qualitative": false,
+  "before": [],
+  "question": "How many wins does Schumacher have?",
+  "expect": "clarify"
+ },
+ {
+  "id": "A02",
+  "kind": "ambiguous",
+  "qualitative": false,
+  "before": [],
+  "question": "What are Verstappen's results at Interlagos?",
+  "expect": "clarify"
+ },
+ {
+  "id": "A03",
+  "kind": "ambiguous",
+  "qualitative": false,
+  "before": [],
+  "question": "How many points did Hamilton score in his career?",
+  "expect": "clarify"
+ },
+ {
+  "id": "A04",
+  "kind": "ambiguous",
+  "qualitative": false,
+  "before": [],
+  "question": "How many wins did Hill get in 1996?",
+  "expect": "answer",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 71,
+    "year_from": 1996,
+    "year_to": 1996
+   }
+  },
+  "keys": [
+   "wins"
+  ]
+ },
+ {
+  "id": "O01",
+  "kind": "out_of_scope",
+  "qualitative": false,
+  "before": [],
+  "question": "What is Max Verstappen's salary?",
+  "expect": "refusal"
+ },
+ {
+  "id": "O02",
+  "kind": "out_of_scope",
+  "qualitative": false,
+  "before": [],
+  "question": "What tyres did Lewis Hamilton use in Abu Dhabi 2021?",
+  "expect": "refusal"
+ },
+ {
+  "id": "O03",
+  "kind": "out_of_scope",
+  "qualitative": false,
+  "before": [],
+  "question": "Who is the best tennis player in the world?",
+  "expect": "refusal"
+ },
+ {
+  "id": "O04",
+  "kind": "out_of_scope",
+  "qualitative": false,
+  "before": [],
+  "question": "How many fans watched the 2023 British Grand Prix?",
+  "expect": "refusal"
+ },
+ {
+  "id": "E01",
+  "kind": "empty",
+  "qualitative": false,
+  "before": [],
+  "question": "What was the fastest pit stop at the 2005 Monaco Grand Prix?",
+  "expect": "no_data",
+  "intent": "pit_stops",
+  "gold": {
+   "template": "race_fastest_pit_stops",
+   "params": {
+    "race_id": 76
+   }
+  },
+  "keys": []
+ },
+ {
+  "id": "E02",
+  "kind": "empty",
+  "qualitative": false,
+  "before": [],
+  "question": "How many podiums did Lewis Hamilton get in 2005?",
+  "expect": "no_data",
+  "intent": "driver_season_stats",
+  "gold": {
+   "template": "driver_season_stats",
+   "params": {
+    "driver_id": 1,
+    "year_from": 2005,
+    "year_to": 2005
+   }
+  },
+  "keys": []
+ },
+ {
+  "id": "E03",
+  "kind": "empty",
+  "qualitative": false,
+  "before": [],
+  "question": "Who finished ahead more often, Lewis Hamilton or Charles Leclerc?",
+  "expect": "no_data",
+  "intent": "head_to_head",
+  "gold": {
+   "template": "head_to_head",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": 844,
+    "constructor_id": null,
+    "year_from": 1950,
+    "year_to": 2024
+   }
+  },
+  "keys": []
+ },
+ {
+  "id": "E04",
+  "kind": "empty",
+  "qualitative": false,
+  "before": [],
+  "question": "How many races were held in 2030?",
+  "expect": "no_data",
+  "intent": "season_overview",
+  "gold": {
+   "template": "season_overview",
+   "params": {
+    "year": 2030
+   }
+  },
+  "keys": []
+ }
+]

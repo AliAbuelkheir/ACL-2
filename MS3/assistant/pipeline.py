@@ -2,6 +2,10 @@
 
 message -> intent classifier -> session (cache, follow-ups, clarification)
         -> Cypher template -> the SAME rows and prompt for both models -> log
+
+understand() does everything before the language model; handle() adds the models.
+The evaluation uses understand() to replay earlier turns of a conversation without
+spending model calls on them.
 """
 from assistant import intents, llm, log
 from assistant.intents import FOLLOW_UP, UNSURE
@@ -19,10 +23,9 @@ def no_progress(text):
     pass
 
 
-def handle(session, message, models, few_shot=False, progress=no_progress):
-    """Return one assistant turn as a dict. kind is one of:
-    'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'.
-    progress(text) is called before each slow step, so the app can show what is happening."""
+def understand(session, message, progress=no_progress):
+    """Classify, update the session and retrieve. Returns a turn dict whose kind is one of
+    'ready' (rows to be answered by the models), 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'."""
     progress('Understanding your question...')
     label = intents.classify(message)['label']
 
@@ -30,32 +33,41 @@ def handle(session, message, models, few_shot=False, progress=no_progress):
     if label == FOLLOW_UP or (label == UNSURE and session.pending):
         intent = None
     elif label == UNSURE:
-        return {'kind': 'rephrase', 'text': REPHRASE, 'cache': session.cache_view()}
+        return {'kind': 'rephrase', 'text': REPHRASE, 'label': label, 'cache': session.cache_view()}
     else:
         intent = label
 
     out = session.turn(intent, message)
 
     if out['status'] == 'out_of_scope':
-        return {'kind': 'refusal', 'text': REFUSAL, 'cache': session.cache_view()}
+        return {'kind': 'refusal', 'text': REFUSAL, 'label': label, 'cache': session.cache_view()}
     if out['status'] == 'clarify':
         options = [text for _, text in session.pending['options']] if session.pending else []
-        return {'kind': 'clarify', 'text': out['question'], 'options': options, 'cache': session.cache_view()}
+        return {'kind': 'clarify', 'text': out['question'], 'options': options, 'label': label, 'cache': session.cache_view()}
     if out['status'] == 'prediction':
-        return {'kind': 'prediction', 'prediction': out, 'message': message, 'cache': session.cache_view()}
+        return {'kind': 'prediction', 'prediction': out, 'message': message, 'label': label, 'cache': session.cache_view()}
 
     progress('Searching the knowledge graph...')
     retrieval = retrieve(out['template'], out['params'])
-    entities = session.cache_view()
+    turn = {'kind': 'no_data' if retrieval['empty'] else 'ready', 'retrieval': retrieval, 'intent': out['intent'],
+            'defaults': out['defaults'], 'label': label, 'cache': session.cache_view()}
     if retrieval['empty']:
-        return {'kind': 'no_data', 'text': retrieval['message'], 'retrieval': retrieval, 'defaults': out['defaults'],
-                'cache': entities}
+        turn['text'] = retrieval['message']
+    return turn
+
+
+def handle(session, message, models, few_shot=False, progress=no_progress):
+    """Return one assistant turn as a dict. kind is one of:
+    'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'."""
+    turn = understand(session, message, progress)
+    if turn['kind'] != 'ready':
+        return turn
 
     # the same question, entities and rows for every model
     answers = []
     for model in models:
         progress(model + ' is writing an answer...')
-        answer = llm.answer(message, out['intent'], entities, retrieval, model, few_shot)
-        log.log_turn(log.turn_record(message, out['intent'], entities, retrieval, answer))
+        answer = llm.answer(message, turn['intent'], turn['cache'], turn['retrieval'], model, few_shot)
+        log.log_turn(log.turn_record(message, turn['intent'], turn['cache'], turn['retrieval'], answer))
         answers.append(answer)
-    return {'kind': 'answer', 'answers': answers, 'retrieval': retrieval, 'defaults': out['defaults'], 'cache': entities}
+    return dict(turn, kind='answer', answers=answers)

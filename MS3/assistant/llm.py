@@ -112,11 +112,29 @@ def call_model(model, system, user, max_tokens=400):
     return reply.content.strip(), usage.get('input_tokens'), usage.get('output_tokens')
 
 
+def unsupported_content(text, question, retrieval, entities):
+    """Names and numbers in an answer that are not in what the model was given (empty list = faithful)."""
+    from assistant import grounding   # imported here: grounding needs the entity lookups from the graph
+    check = grounding.check(text, question, retrieval, None, entities)
+    names = [', '.join(sorted({entity_name(kind, i) for kind, i in group})) for group in check['unsupported_names']]
+    return [('%g' % n) for n in check['unsupported_numbers']] + names
+
+
+def entity_name(kind, entity_id):
+    from assistant.entities import name
+    return name(kind, entity_id)
+
+
+def retry_note(unsupported):
+    return ('\n\nYour previous answer mentioned things that are NOT in the results: ' + '; '.join(unsupported) +
+            '. Answer again using only the results above, without them.')
+
+
 def answer(question, intent, entities, retrieval, model, few_shot=False):
     """Answer one question with one model. Never raises: errors become 'API connection error' + the rows."""
     system, user = build_prompt(question, intent, entities, retrieval, few_shot)
     result = {'model': model, 'few_shot': few_shot, 'prompt': system + '\n\n' + user, 'error': None,
-              'latency_s': None, 'input_tokens': None, 'output_tokens': None}
+              'latency_s': None, 'input_tokens': None, 'output_tokens': None, 'retried': False, 'first_draft': None}
 
     if retrieval['empty']:
         # no rows: nothing to ground an answer on, so the model is not asked
@@ -127,8 +145,21 @@ def answer(question, intent, entities, retrieval, model, few_shot=False):
     start = time.perf_counter()
     try:
         text, result['input_tokens'], result['output_tokens'] = call_model(model, system, user)
-        result['answer'] = with_caveats(text, retrieval)
-        result['source'] = 'model'
+        result['first_draft'] = text
+        # faithfulness guard (stage 10 improvement): an answer that adds a name or number that is not
+        # in the results gets one retry that says exactly what to remove; if it still adds something,
+        # the user sees the plain reading of the rows instead
+        unsupported = unsupported_content(text, question, retrieval, entities)
+        result['retried'] = bool(unsupported)
+        if unsupported:
+            text, _, _ = call_model(model, system, user + retry_note(unsupported))
+            unsupported = unsupported_content(text, question, retrieval, entities)
+        if unsupported:
+            result['answer'] = with_caveats(direct_reading(retrieval), retrieval)
+            result['source'] = 'fallback (unsupported content)'
+        else:
+            result['answer'] = with_caveats(text, retrieval)
+            result['source'] = 'model'
     except Exception:   # any API problem: wrong key, network, rate limit, unknown model
         result['error'] = API_ERROR
         result['answer'] = API_ERROR + '\n\n' + with_caveats(direct_reading(retrieval), retrieval)

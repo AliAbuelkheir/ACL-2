@@ -5,6 +5,7 @@ MS2 node. This module only *finds candidates*. When a name fits more than one
 driver or circuit, it returns all of them; session.py then asks the user
 instead of guessing.
 """
+import copy
 import re
 import unicodedata
 from functools import lru_cache
@@ -64,7 +65,10 @@ BAD_CIRCUIT_KEYS = {'george', 'charade'}
 
 def norm(text):
     """Lowercase, no accents, no punctuation: 'Räikkönen' -> 'raikkonen', 'Monte-Carlo' -> 'monte carlo'."""
-    text = unicodedata.normalize('NFKD', str(text)).encode('ascii', 'ignore').decode().lower()
+    # unicode dashes and special spaces (e.g. "2019‑03‑17" with non-breaking hyphens) become spaces,
+    # instead of being deleted, so "2019-03-17" still matches
+    text = re.sub(r'[‐-―−   ]', ' ', str(text))
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
     return ' '.join(re.sub(r'[^a-z0-9 ]', ' ', text).split())
 
 
@@ -187,6 +191,12 @@ def find_years(text):
 # ---------- everything at once ----------
 
 def extract(message):
+    """Find every entity in one message (cached: the same text always gives the same entities)."""
+    return copy.deepcopy(_extract(message))
+
+
+@lru_cache(maxsize=20000)
+def _extract(message):
     """Find every entity in one message.
 
     Returns a dict with only the things the message names:

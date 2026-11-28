@@ -1,0 +1,481 @@
+﻿R001  [Driver results]  How many points did Lewis Hamilton score in 2014?
+      Lewis Hamilton scored 384.0 points in 2014. These figures cover Grand Prix results only.
+
+R002  [Team reliability]  How many of Haas's entries were classified between 2016 and 2020?
+      Haas F1 Team had **153** of its entries classified between the 2016 and 2020 seasons. This figure comes from the reliability data covering that period.
+
+R003  [Circuit facts]  How many races have been held at Monza?
+      The Autodromo Nazionale di Monza has hosted 74 races, covering all Grand Prix events from 1950 to 2024. These races have been held under the name of the Italian Grand Prix.
+
+R004  [Qualifying and grid]  How many times did Charles Leclerc reach Q3 in 2022?
+      Charles Leclerc reached Q3 20 times in 2022.   This figure covers qualifying sessions from 2003 onward, with Q3 data available from 2006.
+
+R005  [Driver record at a circuit]  What is Max Verstappen's average finish at Zandvoort?
+      Max Verstappen's average finish at Circuit Park Zandvoort is 1.25. This figure covers his four starts at the circuit from the 2021 to 2024 seasons.
+
+R006  [Driver record at a circuit]  How many podiums did Sebastian Vettel get at Suzuka?
+      Sebastian Vettel has achieved **8 podiums** at the Suzuka Circuit. This figure covers his Grand Prix starts at Suzuka from the 2009 season through the 2022 season.
+
+R007  [Season overview]  How many drivers raced in 2008?
+      22 drivers raced in 2008.   This figure covers drivers and teams counted from race result entries of that season.
+
+R008  [Team results]  How many podiums did Mercedes take in 2020?
+      Mercedes took 25 podiums in 2020.   This figure covers all Grand Prix results of the team’s cars for that season (sprint races are not included).
+
+R009  [Driver results]  How many races did Fernando Alonso win between 2005 and 2006?
+      Fernando Alonso won 14 races between 2005 and 2006.   This figure covers Grand Prix results only; sprint races are not included.
+
+R010  [Team results]  How many races did Brawn win in 2009?
+      Brawn won 8 races in 2009. These figures cover the Grand Prix results of all the team's cars, excluding sprint races.
+
+R011  [Team results]  How many races did Brawn win in 2009?
+      The Brawn team won 8 races in the 2009 Formula 1 season, as per the provided knowledge graph. The figures cover the Grand Prix results of all the team's cars, with 17 races in total, out of 34 entries. The team earned 172 points throughout the season.
+
+R012  [Driver results]  How many podium finishes did Charles Leclerc have in 2022?
+      Charles Leclerc had 11 podium finishes in 2022. These figures cover Grand Prix results only, as sprint races are not included in the graph.
+
+R013  [Circuit facts]  In which country is the Suzuka circuit?
+      The Suzuka Circuit is located in Japan. (Figures cover all Grand Prix races in the graph from 1950‑2024 held at this circuit.)
+
+R014  [Race winner and podium]  Who finished second at the 2008 Brazilian Grand Prix?
+      At the 2008 Brazilian Grand Prix, Fernando Alonso from Renault finished second, starting from position six. The figures provided cover the top three positions in the race, as described in the scope: the final classification of the Brazilian Grand Prix, focusing on the positions, drivers, and teams.
+
+R015  [Driver results]  How many points did Lewis Hamilton score in 2014?
+      In the 2014 Formula 1 season, Lewis Hamilton competed with the Mercedes team. The knowledge graph provides information about his performance during that season. The figures cover his total points scored, which amount to 384.0 points from 19 races, 11 wins, and 16 podium finishes.
+
+R016  [Driver record at a circuit]  How many wins did Lewis Hamilton have at Silverstone before 2020?
+      Lewis Hamilton had 6 wins at Silverstone Circuit before 2020. These figures cover his Grand Prix starts at the circuit from 2007 to 2019.
+
+R017  [Team reliability]  How dependable were Mercedes cars from 2014 to 2016?
+      From 2014 to 2016, Mercedes demonstrated high dependability with a reliability rate of 91.5%. This figure covers the share of the team's 118 entries that were classified, with 108 cars finishing or completing laps.
+
+R018  [Qualifying and grid]  How many pole positions did Lewis Hamilton get in 2020?
+      In the 2020 Formula 1 season, Lewis Hamilton secured pole positions in 10 out of the 16 qualifying sessions, with the pole position meaning the driver started in first place during the race from the qualifying position. These pole positions were achieved across all rounds of qualifying, including Q1, Q2, and Q3. The results provided cover Lewis Hamilton's performance in the qualifying sessions during the 2020 season.
+
+R019  [Qualifying and grid]  How many times did Charles Leclerc reach Q3 in 2022?
+      Charles Leclerc reached Q3 20 times in 2022. These figures cover his 22 qualifying sessions that season.
+
+R020  [Driver results]  How many points did Lewis Hamilton score in 2014?
+      Lewis Hamilton scored **384.0 points** in the 2014 season. This figure covers Grand Prix results only (sprint races are not included).
+
+R021  [Circuit facts]  How many races have been held at Monza?
+      Monza has hosted 74 Grand Prix races, covering all Italian Grand Prix events held at the Autodromo Nazionale di Monza from 1950 through 2024.
+
+R022  [Pit stops]  How many pit stops did drivers make on average at the 2022 Monaco Grand Prix?
+      The 2022 Monaco Grand Prix saw an average of 2.79 pit stops per driver. This figure covers the 19 drivers who recorded at least one stop, totalling 53 stops.
+
+R023  [Team results]  How many wins did Ferrari get in 2004?
+      Ferrari secured 15 wins in the 2004 season. These figures cover the Grand Prix results of all the team's cars, excluding sprint races.
+
+R024  [Team reliability]  How many of Haas's entries were classified between 2016 and 2020?
+      Between 2016 and 2020, Haas F1 Team had 200 entries. Out of these, 153 were classified, which means 76.5% of their entries were reliable. The figures cover the reliability of Haas F1 Team during that period, as they achieved a 0.765 reliability score based on 153 classified entries out of 200 total entries.
+
+R025  [Pit stops]  Who had the quickest stop at the 2021 Bahrain Grand Prix?
+      The quickest pit stop at the 2021 Bahrain Grand Prix was by Max Verstappen, who completed his second stop on lap 39 in 23.848 seconds.   This figure represents the pit‑lane time in seconds, not the stationary time.
+
+R026  [Driver results]  How many races did Fernando Alonso win between 2005 and 2006?
+      Fernando Alonso won **14** races between 2005 and 2006. (These figures cover Grand Prix results only; sprint races are not included.)
+
+R027  [Team results]  How many wins did Ferrari get in 2004?
+      In the 2004 Formula 1 season, the Ferrari team achieved 15 wins. The results provided cover the Grand Prix races only, focusing on the team's performance and points, while not including sprint races or driver names.
+
+R028  [Pit stops]  Who had the quickest stop at the 2021 Bahrain Grand Prix?
+      The quickest stop at the 2021 Bahrain Grand Prix, according to the provided knowledge graph, belongs to Max Verstappen with a time of 23.848 seconds during lap 39, stop number 2. The figures cover the fastest pit stops from the mentioned race, focusing on lap, stop number, driver, team, and stop time.
+
+R029  [Race winner and podium]  Who took victory at the 2012 Monaco Grand Prix?
+      Mark Webber took victory at the 2012 Monaco Grand Prix, finishing ahead of Nico Rosberg and Fernando Alonso. This result covers the top 3 final classification of the race.
+
+R030  [Teammate head-to-head]  Lewis Hamilton or Nico Rosberg at Mercedes: who was ahead more often?
+      Across the 78 races where both drivers raced for Mercedes, Lewis Hamilton finished ahead of Nico Rosberg 45 times, while Rosberg was ahead of Hamilton 33 times. So Hamilton was ahead more often.
+
+R031  [Team results]  How many podiums did Mercedes take in 2020?
+      In the 2020 Formula 1 season, the Mercedes team achieved 25 podium finishes. The figures provided cover the Grand Prix results of all the team's cars, focusing on the constructor Mercedes, their first and last season being 2020, with 17 races, 34 entries, and 573 points. The team secured 13 wins during the season.
+
+R032  [Teammate head-to-head]  Who finished ahead more often, Norris or Ricciardo at McLaren?
+      Lando Norris finished ahead of Daniel Ricciardo in 32 of their 44 shared races at McLaren. This means Norris was more often ahead, with Ricciardo finishing ahead in the remaining 12 races.
+
+R033  [Qualifying and grid]  Who made up the most places at the 2019 German Grand Prix?
+      Sebastian Vettel made up the most places at the 2019 German Grand Prix, gaining 18 positions from grid 20 to finish 2nd. This figure covers places gained from the grid to the final classification, excluding pit‑lane starts.
+
+R034  [Pit stops]  What was the most stops any driver made in the 2021 Russian Grand Prix?
+      The most stops any driver made in the 2021 Russian Grand Prix was 3.   This figure comes from the pit stop data for the 2021 Russian Grand Prix, covering drivers with at least one recorded stop.
+
+R035  [Qualifying and grid]  How many pole positions did Lewis Hamilton get in 2020?
+      Lewis Hamilton secured 10 pole positions in 2020.   The figures cover qualifying sessions in 2020.
+
+R036  [Pit stops]  What was the fastest pit stop at the 2023 Qatar Grand Prix?
+      The fastest pit stop at the 2023 Qatar Grand Prix was recorded by Oscar Piastri on lap 43 with a time of 27.489 seconds. These figures represent the pit-lane time in seconds, not the stationary time.
+
+R037  [Circuit facts]  When was the first Grand Prix at Silverstone?
+      The first Grand Prix at Silverstone was held in **1950**. (Figures cover all Grand Prix races in the graph from 1950 to 2024 held at this circuit.)
+
+R038  [Circuit facts]  How many races have been held at Monza?
+      Seventy‑four races have been held at Autodromo Nazionale di Monza.   This figure covers all Grand Prix races in the graph (1950‑2024) held at this circuit.
+
+R039  [Pit stops]  What was the fastest pit stop at the 2023 Qatar Grand Prix?
+      The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s third stop on lap 43, taking 27.489 seconds. This figure represents the pit‑lane time for that stop.
+
+R040  [Team results]  How many points did Red Bull score in 2023?
+      Red Bull scored **790.0 points** in the 2023 season. This figure covers the Grand Prix results of all the team’s cars (sprint races are not included).
+
+R041  [Season overview]  How many teams competed in 1995?
+      Thirteen teams competed in the 1995 season, based on drivers and teams counted from race result entries of that season.
+
+R042  [Race winner and podium]  Who was on the podium at the 2021 Abu Dhabi Grand Prix?
+      Podium positions for the 2021 Abu Dhabi Grand Prix: 1 – Max Verstappen (Red Bull), 2 – Lewis Hamilton (Mercedes), 3 – Carlos Sainz (Ferrari).
+
+R043  [Team reliability]  How many of Haas's entries were classified between 2016 and 2020?
+      Between 2016 and 2020, Haas F1 Team had 200 entries and 153 of those were classified.   This figure covers the team's reliability, defined as the share of entries that finished or were classified with +N laps.
+
+R044  [Team reliability]  How reliable was Williams between 2014 and 2021?
+      Between 2014 and 2021, the Williams team had a reliability record of 83.1%, with 266 out of 320 entries classified. This data covers the team's performance during that period, considering the number of entries, classified entries, and the reliability percentage.
+
+R045  [Driver record at a circuit]  How many podiums did Sebastian Vettel get at Suzuka?
+      Sebastian Vettel achieved 8 podium finishes at the Suzuka Circuit, covering Grand Prix starts from 2009 to 2022, with an average finish of 4.17 and a best finish of 1st place.
+
+R046  [Teammate head-to-head]  Who finished ahead more often, Norris or Ricciardo at McLaren?
+      The figures cover the 44 races where both drivers were at McLaren. Lando Norris finished ahead of Daniel Ricciardo 32 times, while Ricciardo was ahead of Norris 12 times. So Norris finished ahead more often.
+
+R047  [Season overview]  How many races were there in the 2021 season?
+      The 2021 season featured 22 races, covering drivers and teams counted from race result entries of that season.
+
+R048  [Qualifying and grid]  Which driver gained the most places from the grid at Monza in 2021?
+      The figures cover the 2021 Italian Grand Prix at Monza. Valtteri Bottas gained the most places, moving from grid 19 to finish 3 for a gain of 16 places.
+
+R049  [Circuit facts]  In which country is the Suzuka circuit?
+      The Suzuka Circuit, located in Suzuka, Japan, has hosted 34 Grand Prix races since its inaugural event in 1987. Covering the years 1950 to 2024, this circuit is famous for its annual Japanese Grand Prix event.
+
+R050  [Team reliability]  How dependable were Mercedes cars from 2014 to 2016?
+      Mercedes’ cars were classified in 108 out of 118 entries from 2014 to 2016, giving a reliability of 0.915 (91.5 %). This figure covers the team’s entries and classified finishes across the 2014‑2016 seasons.
+
+R051  [Season overview]  How many drivers raced in 2008?
+      In the 2008 season, 22 drivers raced, based on race result entries. This figure covers the drivers and teams counted from those specific results.
+
+R052  [Driver results]  How many Grands Prix has Kimi Räikkönen started in his career?
+      Kimi Räikkönen has started **352** Grands Prix in his career. This figure covers Grand Prix results only (sprint races are not included).
+
+R053  [Driver record at a circuit]  What is Max Verstappen's average finish at Zandvoort?
+      Max Verstappen, driving for Red Bull Racing, has participated in 4 races at Circuit Park Zandvoort since 2021. His performance at this circuit includes:  - First season: 2021 - Last season: 2024 - Starts: 4 - Wins: 3 - Podiums: 4 - Average finish: 1.25 - Best finish: 1st place  These figures represent Max Verstappen's average finish position and best finish position at Circuit Park Zandvoort over the mentioned seasons.
+
+R054  [Driver record at a circuit]  How many times did Michael Schumacher start at Monza?
+      Michael Schumacher started at Monza a total of 17 times. These Grand Prix starts at the Autodromo Nazionale di Monza include his seasons from 1991 to 2012. During these races, he achieved 5 wins, 8 podiums, and an average finish of 5.24. His best finish at Monza was 1st place. The figures provided cover Schumacher's performances at the Monza circuit in the given seasons.
+
+R055  [Season overview]  How many races were there in the 2021 season?
+      In the 2021 Formula 1 season, there were 22 races. The season featured 21 drivers and 10 teams, with race results recorded from March 28th to December 12th. The figures provided cover driver and team participation, as well as the total number of races held during the season.
+
+R056  [Qualifying and grid]  How many pole positions did Lewis Hamilton get in 2020?
+      Lewis Hamilton secured 10 pole positions in 2020. These figures cover his 16 qualifying sessions that season.
+
+R057  [Race winner and podium]  Who took victory at the 2012 Monaco Grand Prix?
+      Mark Webber took victory at the 2012 Monaco Grand Prix.   This result covers the top three finishers of the 2012 Monaco Grand Prix.
+
+R058  [Team reliability]  What share of Ferrari's entries were classified in 2022?
+      Ferrari had 44 entries in 2022, of which 35 were classified, giving a reliability of 0.795 (79.5 %).   This figure covers the share of the team's entries that were classified in the 2022 season.
+
+R059  [Teammate head-to-head]  Who came out on top between Vettel and Webber at Red Bull?
+      In the 94 races where both drivers raced for Red Bull, Sebastian Vettel finished ahead of Mark Webber 67 times, while Webber was ahead of Vettel 27 times. This shows Vettel came out on top overall.
+
+R060  [Team reliability]  How many of Haas's entries were classified between 2016 and 2020?
+      Haas F1 Team had 153 classified entries out of 200 total entries between 2016 and 2020. This represents a reliability rate of 76.5%, where classified means the car finished or was within one lap of the leader.
+
+R061  [Driver results]  How many races did Fernando Alonso win between 2005 and 2006?
+      Fernando Alonso won 14 races between 2005 and 2006. These figures cover Grand Prix results only.
+
+R062  [Season overview]  How many teams competed in 1995?
+      In the 1995 Formula 1 season, which is covered by the scope of drivers, teams, and races, there were 13 constructors competing.
+
+R063  [Team results]  How many points did Red Bull score in 2023?
+      Red Bull scored 790.0 points in the 2023 season. These figures cover the Grand Prix results of all the team's cars, excluding sprint races.
+
+R064  [Team reliability]  How reliable was Williams between 2014 and 2021?
+      Williams had a reliability of 0.831 (83.1 %) between 2014 and 2021, meaning 266 of their 320 entries were classified. This figure covers the share of the team's entries that were classified as “Finished” or “+N Laps”.
+
+R065  [Team reliability]  What share of Ferrari's entries were classified in 2022?
+      In the 2022 season, Ferrari's reliability was 79.5%, meaning 35 of their 44 entries were classified. This figure covers the share of the team's entries that finished or were within one lap of the leader.
+
+R066  [Season overview]  When did the 2019 season start?
+      The 2019 season started on 2019-03-17. This date marks the beginning of a season that featured 21 races, 20 drivers, and 10 constructors.
+
+R067  [Teammate head-to-head]  Lewis Hamilton or Nico Rosberg at Mercedes: who was ahead more often?
+      Based on the provided results, we can see that Lewis Hamilton was ahead more often than Nico Rosberg when racing for Mercedes. In the shared races between Lewis Hamilton and Nico Rosberg, who both drove for Mercedes, Lewis Hamilton was ahead 45 times, while Nico Rosberg was ahead 33 times. These figures cover the races where both drivers competed for the same team, considering their final classification order.
+
+R068  [Circuit facts]  In which country is the Suzuka circuit?
+      The Suzuka Circuit is located in Japan.   This information covers all Grand Prix races held at the circuit from 1950‑2024.
+
+R069  [Circuit facts]  Where is Interlagos?
+      Interlagos is the location of the Autódromo José Carlos Pace, a Formula 1 circuit in Brazil. This information covers all Grand Prix races held at the circuit from 1973 to 2024, including the names of the races, which are the Brazilian Grand Prix and the São Paulo Grand Prix.
+
+R070  [Qualifying and grid]  Which driver gained the most places from the grid at Monza in 2021?
+      In the Italian Grand Prix 2021 at Monza, Valtteri Bottas started from position 19, George Russell from position 14, Sergio Pérez from position 8, Robert Kubica from position 17, and Mick Schumacher from position 18. The figures provided cover the places gained by each driver from their starting grid positions, as per the scope mentioned.   Valtteri Bottas gained the most places, starting 19th and finishing 3rd, gaining 16 positions.
+
+R071  [Pit stops]  How many pit stops did drivers make on average at the 2022 Monaco Grand Prix?
+      The 2022 Monaco Grand Prix saw drivers make an average of **2.79 pit stops**.   This figure covers the 19 drivers who had at least one recorded stop, with a total of 53 stops and the most stops by a single driver being 4.
+
+R072  [Qualifying and grid]  Who made up the most places at the 2019 German Grand Prix?
+      Sebastian Vettel made up the most places at the 2019 German Grand Prix, gaining 18 positions. This figure covers the difference between grid position and final classification order, excluding pit-lane starts.
+
+R073  [Race winner and podium]  Who was on the podium at the 2021 Abu Dhabi Grand Prix?
+      At the 2021 Abu Dhabi Grand Prix, the podium positions were occupied by Max Verstappen from Red Bull, Lewis Hamilton from Mercedes, and Carlos Sainz from Ferrari. These results represent the final classification of the race, showing the top 3 drivers and their respective teams based on the given scope.
+
+R074  [Team reliability]  How reliable was Williams between 2014 and 2021?
+      Williams had a reliability of 0.831 (83.1 %) between 2014 and 2021. This figure covers the share of the team’s 320 entries that were classified as “Finished” or “+N Laps” during that period.
+
+R075  [Race winner and podium]  Who was on the podium at the 2021 Abu Dhabi Grand Prix?
+      At the 2021 Abu Dhabi Grand Prix, Max Verstappen (Red Bull) finished 1st, Lewis Hamilton (Mercedes) finished 2nd, and Carlos Sainz (Ferrari) finished 3rd. These figures cover the final classification of this one race, top 3.
+
+R076  [Team results]  How many races did Brawn win in 2009?
+      Brawn won 8 races in 2009.   The figures cover Grand Prix results of all the team's cars; sprint races are not in the graph.
+
+R077  [Season overview]  How many teams competed in 1995?
+      13 teams competed in the 1995 season.   The figures cover drivers and teams counted from race result entries of that season.
+
+R078  [Driver results]  How many Grands Prix has Kimi Räikkönen started in his career?
+      Kimi Räikkönen has started 352 Grand Prix races in his career, according to the knowledge graph. These races cover the seasons from 2001 to 2021, with a focus on sprint race results only. Within these races, Räikkönen has achieved 21 wins and 103 podium finishes.
+
+R079  [Driver record at a circuit]  How many times did Michael Schumacher start at Monza?
+      Michael Schumacher started at the Autodromo Nazionale di Monza 17 times. These figures cover his Grand Prix starts at this circuit from the 1991 season to the 2012 season.
+
+R080  [Circuit facts]  In which country is the Suzuka circuit?
+      The Suzuka Circuit is located in Japan. This information covers all Grand Prix races held at the circuit from 1987 to 2024.
+
+R081  [Pit stops]  What was the most stops any driver made in the 2021 Russian Grand Prix?
+      The most stops any driver made in the 2021 Russian Grand Prix was 3. (These figures cover drivers with at least one recorded stop, based on pit‑stop data from 2011 onward.)
+
+R082  [Teammate head-to-head]  Compare Sainz and Leclerc as Ferrari teammates.
+      In the 89 races where both drove for Ferrari, Charles Leclerc finished ahead of Carlos Sainz 53 times, while Sainz finished ahead of Leclerc 36 times.
+
+R083  [Qualifying and grid]  How many times did Charles Leclerc reach Q3 in 2022?
+      Charles Leclerc reached Q3 20 times in the 2022 season. This figure covers his Q3 appearances for that year.
+
+R084  [Race winner and podium]  Who took victory at the 2012 Monaco Grand Prix?
+      At the 2012 Monaco Grand Prix, the victory was achieved by Mark Webber from Red Bull, who started from the first position. This race result covers the top three finishers, as described in the scope: the final classification of the Monaco Grand Prix in 2012, with the positions, drivers, constructors, starting positions, and points earned by the top three drivers.
+
+R085  [Driver results]  How many Grands Prix has Kimi Räikkönen started in his career?
+      Kimi Räikkönen has started 352 Grands Prix in his career. These figures cover Grand Prix results only, excluding sprint races.
+
+R086  [Pit stops]  Who had the quickest stop at the 2021 Bahrain Grand Prix?
+      The quickest pit‑lane stop at the 2021 Bahrain Grand Prix was by **Max Verstappen**, who completed his stop in **23.848 seconds** on lap 39 (stop 2). This figure covers pit‑lane times (in seconds) for the race.
+
+R087  [Driver results]  How many points did Lewis Hamilton score in 2014?
+      Lewis Hamilton scored **384.0** points in 2014.   This figure covers his Grand Prix results only, excluding sprint races.
+
+R088  [Driver record at a circuit]  How many wins did Lewis Hamilton have at Silverstone before 2020?
+      Lewis Hamilton had **6 wins** at Silverstone Circuit in the period covered (Grand Prix starts at this circuit from 1950‑2019).
+
+R089  [Season overview]  When did the 2019 season start?
+      The 2019 Formula 1 season consisted of 21 races, with 20 drivers and 10 teams participating. The season began on March 17, 2019, and concluded on December 1, 2019. The figures provided cover driver and team standings, as well as the number of races, dates, and teams throughout the season.
+
+R090  [Pit stops]  How many pit stops did drivers make on average at the 2022 Monaco Grand Prix?
+      In the 2022 Monaco Grand Prix, 19 drivers had at least one recorded pit stop. They collectively made a total of 53 stops. The average number of stops per driver is 2.79. The driver with the most stops (4) is not mentioned in the results. The knowledge graph does not provide information on the number of pit stops for individual drivers. The figures cover pit stop data from 2011, drivers with at least one recorded stop, and the average stops per driver in the 2022 Monaco Grand Prix.
+
+R091  [Pit stops]  How many pit stops did drivers make on average at the 2022 Monaco Grand Prix?
+      At the 2022 Monaco Grand Prix, drivers made an average of 2.79 pit stops. This figure covers the 19 drivers with at least one recorded stop, who collectively made 53 total stops.
+
+R092  [Race winner and podium]  Who won the 2019 German Grand Prix?
+      The 2019 German Grand Prix was won by Max Verstappen (Red Bull).   Second place went to Sebastian Vettel (Ferrari) and third to Daniil Kvyat (Toro Rosso).   These figures cover the top three finishers of the 2019 German Grand Prix.
+
+R093  [Race winner and podium]  Who won the 2019 German Grand Prix?
+      Max Verstappen won the 2019 German Grand Prix, finishing ahead of Sebastian Vettel and Daniil Kvyat. This podium result reflects the final classification of the race, with Verstappen earning 26.0 points, Vettel 18.0 points, and Kvyat 15.0 points.
+
+R094  [Team results]  How many wins did Ferrari get in 2004?
+      Ferrari won 15 races in 2004.   This figure covers the Grand Prix results of all the team's cars; sprint races are not included.
+
+R095  [Race winner and podium]  Who finished second at the 2008 Brazilian Grand Prix?
+      The figures cover the final podium of the 2008 Brazilian Grand Prix. Fernando Alonso finished second, driving for Renault.
+
+R096  [Season overview]  How many teams competed in 1995?
+      The 1995 season featured **13 constructors**. This figure covers the teams counted from the race‑result entries of that season.
+
+R097  [Team reliability]  How reliable was Williams between 2014 and 2021?
+      Between 2014 and 2021, Williams had a reliability rate of 83.1%, meaning 266 of their 320 entries were classified as finished or within a certain number of laps.
+
+R098  [Race winner and podium]  Who won the 2019 German Grand Prix?
+      In the 2019 German Grand Prix, the race results indicate that Max Verstappen from Red Bull secured first place, Sebastian Vettel from Ferrari came in second, and Daniil Kvyat from Toro Rosso finished third. These positions cover the top three finishers in the German Grand Prix, as per the provided scope.
+
+R099  [Teammate head-to-head]  Who finished ahead more often, Norris or Ricciardo at McLaren?
+      Lando Norris finished ahead 32 times, while Daniel Ricciardo finished ahead 12 times.   These figures cover the 44 races where both drivers raced for McLaren.
+
+R100  [Teammate head-to-head]  Compare Sainz and Leclerc as Ferrari teammates.
+      In the 89 races where both Carlos Sainz and Charles Leclerc drove for Ferrari, Sainz finished ahead 36 times and Leclerc finished ahead 53 times. This comparison covers only races where both teammates were in the same team.
+
+R101  [Race winner and podium]  Who took victory at the 2012 Monaco Grand Prix?
+      The figures cover the final classification (top 3) of the 2012 Monaco Grand Prix. Mark Webber took victory, finishing 1st for Red Bull. Nico Rosberg was 2nd for Mercedes and Fernando Alonso was 3rd for Ferrari.
+
+R102  [Team results]  How many races did Brawn win in 2009?
+      Brawn won **8** races in the 2009 season. This figure covers the Grand Prix results of all the team’s cars (sprint races are not included).
+
+R103  [Qualifying and grid]  Which driver gained the most places from the grid at Monza in 2021?
+      Valtteri Bottas gained the most places from the grid at Monza in 2021, moving from 19th on the grid to 3rd in the final classification, a gain of 16 places. This figure covers the Italian Grand Prix 2021 race results.
+
+R104  [Season overview]  How many races were there in the 2021 season?
+      There were 22 races in the 2021 season.   This figure covers the races, drivers, and constructors counted from race result entries of that season.
+
+R105  [Qualifying and grid]  Who made up the most places at the 2019 German Grand Prix?
+      The 2019 German Grand Prix knowledge graph reveals that Sebastian Vettel, Daniil Kvyat, Lance Stroll, Alexander Albon, and Robert Kubica made up the most places at the race. Sebastian Vettel gained 18 places, Daniil Kvyat and Lance Stroll both gained 11 places, Alexander Albon gained 10 places, and Robert Kubica gained 8 places. These figures cover the places gained by drivers starting from their grid positions and finishing positions.
+
+R106  [Driver results]  How many Grands Prix has Kimi Räikkönen started in his career?
+      Kimi Räikkönen has started 352 Grands Prix in his career.   This figure covers Grand Prix results only; sprint races are not included.
+
+R107  [Teammate head-to-head]  Compare Sainz and Leclerc as Ferrari teammates.
+      In the head-to-head comparison of Carlos Sainz and Charles Leclerc as Ferrari teammates, covering races where both drivers raced for the same team, we see the following:  Carlos Sainz has a lead of 36 positions ahead of Charles Leclerc, with both drivers sharing 89 races. These results reflect the performance of both drivers during their time as teammates at Ferrari.
+
+R108  [Race winner and podium]  Who was on the podium at the 2021 Abu Dhabi Grand Prix?
+      The podium at the 2021 Abu Dhabi Grand Prix was: 1 Max Verstappen – Red Bull, 2 Lewis Hamilton – Mercedes, 3 Carlos Sainz – Ferrari.   These figures cover the final classification of the 2021 Abu Dhabi Grand Prix.
+
+R109  [Pit stops]  What was the most stops any driver made in the 2021 Russian Grand Prix?
+      In the 2021 Russian Grand Prix, the driver with the most stops was not mentioned in the provided results. The knowledge graph does not have information about the driver with the most stops in that race. The results cover pit stop data from 2011, focusing on drivers with at least one recorded stop in the 2021 Russian Grand Prix, total stops, average stops per driver, and the most stops made by any driver.
+
+R110  [Teammate head-to-head]  Who finished ahead more often, Norris or Ricciardo at McLaren?
+      In the races where Lando Norris and Daniel Ricciardo both drove for McLaren, and determined by who finished ahead more often, Lando Norris achieved this 32 times, while Daniel Ricciardo did so 12 times. These results cover the shared races between the two drivers, focusing on their final classification order and who finished ahead more often while racing for McLaren.
+
+R111  [Driver results]  How many races did Fernando Alonso win between 2005 and 2006?
+      Fernando Alonso competed in 37 races during the 2005 and 2006 seasons. He won 14 races and achieved 29 podiums. The knowledge graph covers Grand Prix results only, focusing on the number of races, wins, and podiums for the specified driver and seasons.
+
+R112  [Teammate head-to-head]  Lewis Hamilton or Nico Rosberg at Mercedes: who was ahead more often?
+      Lewis Hamilton was ahead 45 times, while Nico Rosberg was ahead 33 times in the 78 races where both drove for Mercedes. These figures cover only races where both drivers were teammates at Mercedes.
+
+R113  [Teammate head-to-head]  Who came out on top between Vettel and Webber at Red Bull?
+      In the head-to-head races between Sebastian Vettel and Mark Webber for Red Bull, Sebastian Vettel had a lead of 67 points, while Mark Webber had a lead of 27 points. These results cover the races where both drivers competed for the same team, with the term "ahead" indicating a better final classification order.
+
+R114  [Team reliability]  How dependable were Mercedes cars from 2014 to 2016?
+      Mercedes cars were dependable from 2014 to 2016, with 108 of 118 entries classified for a reliability of 0.915 (91.5 %). This figure covers the share of the team's entries that were classified (Finished or +N Laps).
+
+R115  [Team reliability]  How dependable were Mercedes cars from 2014 to 2016?
+      The Mercedes team had a remarkable reliability record from 2014 to 2016, with 91.5% of their entries classified. This data covers their 118 entries during that period, where 108 of them were classified, indicating their consistent performance and strong reliability during that time.
+
+R116  [Pit stops]  Who had the quickest stop at the 2021 Bahrain Grand Prix?
+      Max Verstappen had the quickest stop at the 2021 Bahrain Grand Prix with a time of 23.848 seconds. These figures represent the pit-lane time in seconds, not the stationary time.
+
+R117  [Qualifying and grid]  Who made up the most places at the 2019 German Grand Prix?
+      Sebastian Vettel made up the most places, gaining 18 positions (grid 20 → finish 2). This figure covers places gained at the 2019 German Grand Prix.
+
+R118  [Driver results]  How many podium finishes did Charles Leclerc have in 2022?
+      In the 2022 Formula 1 season, Charles Leclerc competed with the Sauber team. The knowledge graph provides information about his performance during that season. The figures cover 22 races, 3 wins, and 11 podium finishes.
+
+R119  [Team reliability]  What share of Ferrari's entries were classified in 2022?
+      In the 2022 Formula 1 season, Ferrari had 44 entries and 35 of them were classified. This reliability percentage is 79.5%, covering the team's performance in terms of entries classified out of the total entries made.
+
+R120  [Team results]  How many podiums did Mercedes take in 2020?
+      Mercedes took **25 podiums** in the 2020 season. This figure covers the Grand Prix results of all the team’s cars (sprint races are not included).
+
+R121  [Season overview]  How many races were there in the 2021 season?
+      The 2021 season comprised **22 races**. This figure covers drivers and teams counted from the race result entries of that season.
+
+R122  [Circuit facts]  When was the first Grand Prix at Silverstone?
+      The first Grand Prix at Silverstone was held in 1950.   This figure covers all Grand Prix races in the graph (1950‑2024) held at this circuit.
+
+R123  [Circuit facts]  Where is Interlagos?
+      Interlagos, officially the Autódromo José Carlos Pace, is located in São Paulo, Brazil. It has hosted 41 Grand Prix races from 1973 to 2024, including the Brazilian Grand Prix and the São Paulo Grand Prix. (These figures cover all Grand Prix races held at this circuit between 1950 and 2024.)
+
+R124  [Team results]  How many points did Red Bull score in 2023?
+      In the 2023 Formula 1 season, the Red Bull team scored a total of 790 points. This knowledge graph covers the Grand Prix results of all the team's cars, with 21 wins and 30 podiums from 22 races.
+
+R125  [Driver record at a circuit]  How many wins did Lewis Hamilton have at Silverstone before 2020?
+      Lewis Hamilton had 6 wins at Silverstone Circuit before 2020.   This figure covers Grand Prix starts at this circuit from 1950 to 2019.
+
+R126  [Teammate head-to-head]  Who came out on top between Vettel and Webber at Red Bull?
+      Sebastian Vettel came out on top, finishing ahead 67 times compared to Mark Webber’s 27 times.   These figures cover only races where both drivers drove for Red Bull.
+
+R127  [Team reliability]  What share of Ferrari's entries were classified in 2022?
+      Ferrari’s 2022 season saw 44 entries, of which 35 were classified, giving a reliability share of 79.5 percent. This figure covers the share of the team’s entries that were classified (‘Finished’ or ‘+N Laps’) in the 2022 season.
+
+R128  [Race winner and podium]  Who finished second at the 2008 Brazilian Grand Prix?
+      Fernando Alonso finished second at the 2008 Brazilian Grand Prix, driving for Renault. This answer covers the top‑3 podium positions for that race.
+
+R129  [Driver record at a circuit]  What is Max Verstappen's average finish at Zandvoort?
+      Max Verstappen’s average finish at Circuit Park Zandvoort is **1.25**.   This figure covers his Grand Prix starts at the circuit from 2021 to 2024.
+
+R130  [Circuit facts]  How many races have been held at Monza?
+      The Autodromo Nazionale di Monza, located in Monza, Italy, has hosted 74 Grand Prix races since its first event in 1950. These races primarily feature the prestigious Italian Grand Prix, and the knowledge graph covers all races held at this circuit from 1950 to 2024.
+
+R131  [Driver record at a circuit]  How many wins did Lewis Hamilton have at Silverstone before 2020?
+      Before 2020, Lewis Hamilton had 6 wins at Silverstone Circuit in his Formula 1 career, which spanned from 2007 to 2019. These results cover his Grand Prix starts (13), wins (6), podiums (9), average finish (3.46), and best finish (1) at the Silverstone Circuit during that time period.
+
+R132  [Qualifying and grid]  How many pole positions did Lewis Hamilton get in 2020?
+      Lewis Hamilton secured **10 pole positions** in the 2020 season. This figure covers his qualifying results for that year.
+
+R133  [Circuit facts]  When was the first Grand Prix at Silverstone?
+      The first Grand Prix at Silverstone took place in 1950, as part of the Silverstone Circuit. This historic race, which falls under the scope of the knowledge graph from 1950 to 2024, has been held annually, except for a few years, and is known as the British Grand Prix.
+
+R134  [Circuit facts]  When was the first Grand Prix at Silverstone?
+      The first Grand Prix at Silverstone Circuit was held in 1950. This figure covers all Grand Prix races in the graph (1950-2024) held at this circuit.
+
+R135  [Race winner and podium]  Who won the 2019 German Grand Prix?
+      The figures cover the top 3 finishers of the 2019 German Grand Prix. Max Verstappen won the race, driving for Red Bull.
+
+R136  [Qualifying and grid]  Which driver gained the most places from the grid at Monza in 2021?
+      Valtteri Bottas gained the most places from the grid at the Italian Grand Prix 2021, moving from grid position 19 to finish 3rd for a total of 16 places gained. These figures cover places gained calculated as grid position minus final classification order, excluding pit-lane starts.
+
+R137  [Teammate head-to-head]  Lewis Hamilton or Nico Rosberg at Mercedes: who was ahead more often?
+      In the 78 races where both Lewis Hamilton and Nico Rosberg drove for Mercedes, Lewis Hamilton finished ahead of Nico Rosberg 45 times, while Nico Rosberg was ahead 33 times.
+
+R138  [Circuit facts]  Where is Interlagos?
+      Interlagos, officially the Autódromo José Carlos Pace, is in São Paulo, Brazil. (These figures cover all Grand Prix races in the graph from 1950‑2024 held at this circuit.)
+
+R139  [Team results]  How many wins did Ferrari get in 2004?
+      Ferrari recorded **15 wins** in the 2004 season. This figure covers the Grand Prix results of all the team’s cars (sprint races are not included).
+
+R140  [Driver results]  How many podium finishes did Charles Leclerc have in 2022?
+      Charles Leclerc had 11 podium finishes in 2022.   This figure covers Grand Prix results only; sprint races are not included.
+
+R141  [Pit stops]  What was the fastest pit stop at the 2023 Qatar Grand Prix?
+      The fastest pit stops at the 2023 Qatar Grand Prix, according to the provided knowledge graph, are:  The figures cover the fastest pit stops during the 2023 Qatar Grand Prix, with pit stop details such as stop_id, lap, stop_number, driver, team, and pit-lane time in seconds.  The fastest pit stops were performed by Lando Norris: 1. On lap 27, stop_number 2, with a team of McLaren, and a pit-lane time of 27.611 seconds. 2. On lap 44, stop_number 3, with a team of McLaren, and a pit-lane time of 27.677 seconds.
+
+R142  [Driver record at a circuit]  How many podiums did Sebastian Vettel get at Suzuka?
+      Sebastian Vettel achieved 8 podiums at the Suzuka Circuit. These figures cover his 12 Grand Prix starts at this circuit between the 2009 and 2022 seasons.
+
+R143  [Race winner and podium]  Who finished second at the 2008 Brazilian Grand Prix?
+      Fernando Alonso finished second at the 2008 Brazilian Grand Prix, driving for Renault. This result is part of the final classification for the race, covering the top 3 positions.
+
+R144  [Driver record at a circuit]  How many times did Michael Schumacher start at Monza?
+      Michael Schumacher started at Monza **17** times. This figure covers Grand Prix starts at the Autodromo Nazionale di Monza across the seasons from 1991 to 2012.
+
+R145  [Driver record at a circuit]  What is Max Verstappen's average finish at Zandvoort?
+      Max Verstappen’s average finish at Circuit Park Zandvoort is **1.25**. This figure covers his Grand Prix starts at this circuit from the 2021 season through the 2024 season.
+
+R146  [Driver results]  How many podium finishes did Charles Leclerc have in 2022?
+      Charles Leclerc had **11 podiums** in 2022. This figure covers Grand Prix results only (sprint races are not included).
+
+R147  [Teammate head-to-head]  Compare Sainz and Leclerc as Ferrari teammates.
+      In the 89 races where Carlos Sainz and Charles Leclerc were teammates at Ferrari, Charles Leclerc finished ahead of Carlos Sainz in 53 races. Carlos Sainz finished ahead of Charles Leclerc in 36 of those shared races.
+
+R148  [Pit stops]  What was the fastest pit stop at the 2023 Qatar Grand Prix?
+      The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s third stop on lap 43, timed at 27.489 seconds. This figure covers pit‑lane time for that race.
+
+R149  [Pit stops]  What was the most stops any driver made in the 2021 Russian Grand Prix?
+      In the 2021 Russian Grand Prix, the most stops any driver made was 3. This figure covers only drivers with at least one recorded stop, as pit stop data exists from 2011.
+
+R150  [Season overview]  When did the 2019 season start?
+      The 2019 season started on 2019‑03‑17. (These figures cover drivers and teams counted from race‑result entries of that season.)
+
+R151  [Team results]  How many points did Red Bull score in 2023?
+      Red Bull scored **790.0** points in 2023.   These figures cover the Grand Prix results of all the team’s cars; sprint races are not included.
+
+R152  [Qualifying and grid]  How many times did Charles Leclerc reach Q3 in 2022?
+      In the 2022 Formula 1 season, Charles Leclerc participated in 22 qualifying sessions. He achieved 9 pole positions and made 20 appearances in Q3, the final part of qualifying where the fastest drivers progress to the next round. The knowledge graph provides data on qualifying sessions, pole positions, and Q3 appearances for Charles Leclerc, covering his performances in the 2022 season.
+
+R153  [Season overview]  When did the 2019 season start?
+      The 2019 Formula 1 season began on 2019‑03‑17.   This figure covers the season’s 21 races, 20 drivers, and 10 constructors.
+
+R154  [Team results]  How many podiums did Mercedes take in 2020?
+      Mercedes took 25 podiums in 2020. These figures cover the Grand Prix results of all the team's cars, excluding sprint races.
+
+R155  [Teammate head-to-head]  Who came out on top between Vettel and Webber at Red Bull?
+      Sebastian Vettel came out on top, finishing ahead of Mark Webber in 67 of their 94 shared races at Red Bull. Mark Webber finished ahead in the remaining 27 races.
+
+R156  [Driver record at a circuit]  How many podiums did Sebastian Vettel get at Suzuka?
+      Sebastian Vettel achieved **8 podiums** at Suzuka Circuit.   This figure covers his Grand Prix starts at the circuit from 2009 to 2022.
+
+R157  [Season overview]  How many drivers raced in 2008?
+      In the 2008 Formula 1 season, which is covered by the scope of drivers and teams based on race result entries, there were 22 drivers participating.   The figures provided represent the total number of drivers who competed in the 18-race season, which started on March 16, 2008, and concluded on November 2, 2008.
+
+R158  [Season overview]  How many drivers raced in 2008?
+      The 2008 season featured **22 drivers** (covering drivers counted from race result entries of that season).
+
+R159  [Circuit facts]  Where is Interlagos?
+      The Autódromo José Carlos Pace is located in São Paulo, Brazil. This circuit has hosted 41 races, ranging from the Brazilian Grand Prix to the São Paulo Grand Prix, covering the period from 1973 to 2024.
+
+R160  [Driver record at a circuit]  How many times did Michael Schumacher start at Monza?
+      Michael Schumacher started 17 times at Autodromo Nazionale di Monza. This figure covers Grand Prix starts at this circuit between 1991 and 2012.
+
+160 answers written to C:\Users\LAP TREND\Downloads\ACL-2\MS3\data\eval\qualitative

@@ -14,6 +14,10 @@ APP = str(Path(__file__).resolve().parents[1] / 'app.py')
 SUBMIT = 'FormSubmitter:prediction_form-Predict podium chance'
 
 
+# number-free names for the fake answers: the faithfulness guard would rightly flag '120' or '3.8'
+ALIAS = {'openai/gpt-oss-120b': 'model A', 'qwen/qwen3.8-27b': 'model B', 'openai/gpt-oss-20b': 'model C', 'allam-2-7b': 'model D'}
+
+
 class FakeLLM:
     def __init__(self, fail=False):
         self.calls, self.fail = [], fail
@@ -22,7 +26,7 @@ class FakeLLM:
         self.calls.append((model, system, user))
         if self.fail:
             raise ConnectionError('simulated outage')
-        return 'FAKE ANSWER by ' + model, 100, 20
+        return 'FAKE ANSWER by ' + ALIAS[model], 100, 20
 
 
 @pytest.fixture
@@ -87,7 +91,7 @@ def test_question_is_answered_by_both_models_from_the_same_rows(fake):
     assert {m for m, _, _ in fake.calls} == set(llm.DEFAULT_MODELS)
     shown = ' '.join(m.value for m in at.markdown)
     for model in llm.DEFAULT_MODELS:
-        assert '**' + model + '**' in shown and 'FAKE ANSWER by ' + model in shown   # model ids on the panels
+        assert '**' + model + '**' in shown and 'FAKE ANSWER by ' + ALIAS[model] in shown   # model ids on the panels
 
 
 def test_retrieval_trace_shows_intent_entities_query_parameters_and_rows(fake):
