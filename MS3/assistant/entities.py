@@ -87,11 +87,11 @@ def lookups():
     drivers = graph.run('''
         MATCH (d:Driver) OPTIONAL MATCH (d)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(ra:Race)
         RETURN d.driverId AS id, d.forename AS forename, d.surname AS surname, d.driverRef AS ref,
-               min(ra.year) AS first_year, max(ra.year) AS last_year''')
+               min(ra.year) AS first_year, max(ra.year) AS last_year, count(ra) AS entries''')
     teams = graph.run('''
         MATCH (c:Constructor) OPTIONAL MATCH (c)<-[:FOR_CONSTRUCTOR]-(:Result)-[:FOR_RACE]->(ra:Race)
         RETURN c.constructorId AS id, c.constructor_name AS name, c.constructorRef AS ref,
-               min(ra.year) AS first_year, max(ra.year) AS last_year''')
+               min(ra.year) AS first_year, max(ra.year) AS last_year, count(ra) AS entries''')
     circuits = graph.run('''
         MATCH (c:Circuit) OPTIONAL MATCH (ra:Race)-[:AT_CIRCUIT]->(c)
         RETURN c.circuitId AS id, c.circuit_name AS name, c.circuitRef AS ref, c.circuit_loc AS location,
@@ -287,6 +287,15 @@ def label(kind, entity_id):
     if item.get('first_year'):
         return item['label'] + ' (' + str(item['first_year']) + '-' + str(item['last_year']) + ')'
     return item['label']
+
+
+def mostly_a_team(item):
+    """For a name that is a team AND a driver surname ("McLaren", "Prost"): True if the graph has
+    more race entries for the team than for the driver(s) of that name."""
+    by_id = lookups()['by_id']
+    team_entries = max(by_id['team'][i]['entries'] for i in item['team'])
+    driver_entries = max(by_id['driver'][i]['entries'] for i in item['driver'])
+    return team_entries >= driver_entries
 
 
 def name(kind, entity_id):

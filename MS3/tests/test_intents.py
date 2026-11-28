@@ -104,6 +104,33 @@ def test_deployed_classifier_keeps_its_evaluated_accuracy():
     assert (pd.Series(predicted) == test_set['label']).sum() >= 69
 
 
+def test_the_frozen_v1_classifier_keeps_the_official_result():
+    from assistant import intent_rules_v1
+    predicted = [intent_rules_v1.classify(q)['label'] for q in test_set['question']]
+    assert (pd.Series(predicted) == test_set['label']).sum() == 69   # official, never changes
+
+
+def test_improved_classifier_on_the_fresh_questions():
+    # the before-and-after result reported in notebook 04: 33/36 -> 34/36, no question got worse
+    from assistant import intent_rules_v1
+    fresh = pd.read_csv('data/eval/intent_fresh_questions.csv')
+    before = [intent_rules_v1.classify(q)['label'] for q in fresh['question']]
+    after = [intent_rules.classify(q)['label'] for q in fresh['question']]
+    assert (pd.Series(before) == fresh['label']).sum() == 33
+    assert (pd.Series(after) == fresh['label']).sum() == 34
+    assert not [q for q, b, a, label in zip(fresh['question'], before, after, fresh['label']) if b == label and a != label]
+
+
+@pytest.mark.parametrize('message, label', [
+    ('How many victories did McLaren take in 1988?', 'constructor_season_stats'),   # the team, not Bruce McLaren
+    ('How many wins did Prost have?', 'driver_season_stats'),                       # Alain Prost, not the Prost team
+    ('How many rounds made up the 2005 championship?', 'season_overview'),
+    ('Which driver made up the most places at Monza in 2021?', 'qualifying'),
+])
+def test_the_two_fixes(message, label):
+    assert intent_rules.classify(message)['label'] == label
+
+
 def test_every_answer_explains_itself():
     out = intent_rules.classify('How reliable was Williams between 2014 and 2021?')
     assert out['label'] == 'constructor_reliability' and out['reason']
