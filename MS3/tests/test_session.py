@@ -73,6 +73,53 @@ def test_cache_view_shows_names_for_the_sidebar():
                               'driver': 'Charles Leclerc', 'seasons': '2020'}
 
 
+# ---------- follow-ups reuse the cache, new complete questions do not ----------
+
+def test_new_question_does_not_inherit_an_old_season():
+    s = Session()
+    s.turn('driver_season_stats', 'How many podiums did Leclerc get in 2022?')
+    out = s.turn('driver_season_stats', 'How many wins does Norris have?')
+    assert out['params'] == {'driver_id': NORRIS, 'year_from': 1950, 'year_to': 2024}   # not 2022
+    assert out['defaults'] == ['year_from', 'year_to']                                  # and it says so
+
+
+def test_new_question_missing_an_entity_asks_instead_of_inheriting():
+    s = Session()
+    s.turn('driver_season_stats', 'How many podiums did Leclerc get in 2022?')
+    out = s.turn('driver_season_stats', 'How many podiums were scored in 2021?')
+    assert out['status'] == 'clarify' and out['question'] == 'Which driver do you mean?'   # Leclerc is not reused
+
+
+def test_new_question_about_another_intent_starts_clean():
+    s = Session()
+    s.turn('constructor_reliability', 'How reliable was Williams between 2014 and 2021?')
+    out = s.turn('race_result', 'Who won the German Grand Prix?')
+    assert out['question'] == 'Which season do you mean?'   # the old 2014-2021 range is not used
+    assert 'team' not in s.cache
+
+
+def test_pronouns_in_a_new_question_point_back_to_the_cache():
+    s = Session()
+    s.turn('driver_season_stats', 'How many podiums did Leclerc get in 2022?')
+    out = s.turn('driver_circuit_record', 'What was his record at Monza?')   # "his" -> Leclerc
+    assert out['params']['driver_id'] == LECLERC and out['params']['circuit_id'] == 14
+    assert out['defaults'] == ['year_from', 'year_to']   # "his" does not bring the season along
+
+    out = s.turn('driver_season_stats', 'How many points did Norris score that season?')
+    assert out['question'] == 'Which season do you mean?'   # no season is cached any more, so ask
+
+    s.turn('driver_season_stats', 'How many podiums did Leclerc get in 2022?')
+    out = s.turn('driver_season_stats', 'How many points did Norris score that season?')
+    assert out['params'] == {'driver_id': NORRIS, 'year_from': 2022, 'year_to': 2022}
+
+
+def test_elliptical_follow_ups_still_reuse_everything():
+    s = Session()
+    s.turn('driver_circuit_record', 'How many wins did Lewis Hamilton have at Silverstone before 2020?')
+    out = s.turn(None, 'What about Monza?')
+    assert out['params'] == {'driver_id': HAMILTON, 'circuit_id': 14, 'year_from': 1950, 'year_to': 2019}
+
+
 # ---------- ambiguous names: ask, never guess ----------
 
 def test_ambiguous_hamilton_is_asked_then_answered():
@@ -158,7 +205,7 @@ def test_head_to_head_team_and_driver_swap():
 def test_fresh_head_to_head_does_not_inherit_an_old_team():
     s = Session()
     s.turn('constructor_reliability', 'How reliable was Williams between 2014 and 2021?')
-    out = s.turn('head_to_head', 'Who finished ahead more often, Hamilton or Rosberg?')
+    out = s.turn('head_to_head', 'Who finished ahead more often, Lewis Hamilton or Nico Rosberg?')
     assert out['params']['constructor_id'] is None
 
 

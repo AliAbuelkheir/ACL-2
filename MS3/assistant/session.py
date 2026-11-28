@@ -3,7 +3,10 @@
 How a turn works (Session.turn):
 1. An out-of-scope message changes nothing in the cache.
 2. If we asked a clarifying question last turn, try to read the answer.
-3. A message with no new intent (intent=None) is a follow-up and keeps the cached intent.
+3. A message with no new intent (intent=None) is a follow-up: it keeps the cached
+   intent and entities ("And in 2020?", "What about Norris?").
+   A new, complete question starts fresh and keeps only what it points back to
+   ("he" -> the cached driver, "that season" -> the cached seasons).
 4. Every entity the message names replaces only that slot of the cache.
 5. A name that fits several drivers or circuits -> ask, never guess.
 6. A missing entity -> ask for it.
@@ -46,6 +49,15 @@ ASK = {
 # which kind of entity sits in each cache slot
 KIND = {'driver': 'driver', 'driver2': 'driver', 'team': 'team', 'circuit': 'circuit'}
 
+# words in a new, complete question that point back to something cached
+REFERENCES = {
+    r'\b(he|him|his|himself)\b': ['driver'],
+    r'\b(they|them|their|that team|this team|the same team)\b': ['team'],
+    r'\b(that circuit|that track|this circuit|this track|the same circuit|the same track)\b': ['circuit'],
+    r'\b(that race|this race|that grand prix|that gp|the same race)\b': ['race_name', 'circuit', 'year_from', 'year_to'],
+    r'\b(that season|that year|this season|the same season|the same year|then)\b': ['year_from', 'year_to'],
+}
+
 
 class Session:
     def __init__(self):
@@ -55,6 +67,7 @@ class Session:
         self.pending = None    # a clarifying question we are waiting on: {'slot', 'options': [(value, label)]}
         self.named_now = set()  # slots the current message named
         self.followup = False   # True when this turn keeps the previous intent
+        self.pointed_at = set() # slots a new question points back to ("he", "that season")
 
     # ---------- one turn ----------
 
@@ -66,6 +79,7 @@ class Session:
         followup = intent is None
         found = entities.extract(message)
         self.named_now = set()
+        self.pointed_at = set()
 
         # the user may be answering our last clarifying question
         if self.pending:
@@ -81,6 +95,9 @@ class Session:
         self.followup = followup
         if followup:
             intent = self.intent
+        else:
+            # a new, complete question: keep only what it points back to ("he", "that season")
+            self.cache = self.referenced_slots(norm(message))
         if intent is None:
             return self.ask('What would you like to know about Formula 1?', None)
         self.intent = intent
@@ -92,6 +109,11 @@ class Session:
         if question:
             return self.ask(question, intent)
 
+        # "that season" / "that team" pointed at something we do not have: ask for it
+        for slot in self.pointed_at:
+            if slot not in self.cache:
+                return self.ask(ASK['year'] if slot == 'year_from' else ASK.get(slot, ASK['race']), intent)
+
         if intent == PREDICTION:
             return self.prediction()
 
@@ -102,6 +124,19 @@ class Session:
 
     def ask(self, question, intent):
         return {'status': 'clarify', 'intent': intent, 'question': question}
+
+    def referenced_slots(self, text):
+        """The cached slots a new question points back to; everything else is dropped.
+
+        Also remembers which slots were pointed at, so that "that season" with no
+        season in the cache is asked about instead of quietly becoming "all seasons".
+        """
+        keep, self.pointed_at = {}, set()
+        for pattern, slots in REFERENCES.items():
+            if re.search(pattern, text):
+                self.pointed_at.add(slots[0])
+                keep.update({s: self.cache[s] for s in slots if s in self.cache})
+        return keep
 
     # ---------- step 4: put what the message named into the cache ----------
 
