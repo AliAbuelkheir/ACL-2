@@ -21,3 +21,4 @@ networkx
 ipykernel
 nbconvert
 pytest
+openpyxl

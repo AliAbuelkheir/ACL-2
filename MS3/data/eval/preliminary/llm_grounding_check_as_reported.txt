@@ -1,0 +1,32 @@
+PRELIMINARY stage 7 check (notebooks/02_llm_grounding_check.ipynb): 8 retrievals x 4 models x 2 styles = 64 answers.
+Not the final evaluation; do not rank models on it.
+
+                    faithful            correct          
+prompting           few-shot zero-shot few-shot zero-shot
+model                                                    
+allam-2-7b             0.875      0.75    0.875     0.875
+openai/gpt-oss-120b    1.000      1.00    1.000     1.000
+openai/gpt-oss-20b     1.000      1.00    1.000     1.000
+qwen/qwen3.8-27b       1.000      1.00    1.000     1.000
+
+                     latency_s  input_tokens  output_tokens
+model                                                      
+allam-2-7b                0.96        579.12         104.25
+openai/gpt-oss-120b       1.25        577.38          85.25
+openai/gpt-oss-20b        1.09        545.38          91.69
+qwen/qwen3.8-27b          1.00        534.12          42.62
+
+         model  prompting                template  \
+3   allam-2-7b  zero-shot     driver_season_stats   
+43  allam-2-7b  zero-shot  race_fastest_pit_stops   
+47  allam-2-7b   few-shot  race_fastest_pit_stops   
+
+                                    unsupported            missing  \
+3                                 [[(team, 6)]]                 []   
+43  [[(driver, 360), (team, 1)], [(team, 213)]]  [driver, seconds]   
+47                              [[(driver, 4)]]  [driver, seconds]   
+
+                                                                                                                     answer  
+3   In the 2022 Formula 1 season, Charles Leclerc competed with the Ferrari team. The knowledge graph provides informati...  
+43  The fastest pit stops at the 2023 Qatar Grand Prix, according to the provided knowledge graph, were:\n\nThe figures ...  
+47  The fastest pit stops at the 2023 Qatar Grand Prix, according to the provided results, were:\n\nThe fastest pit stop...  
