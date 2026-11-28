@@ -1,0 +1,61 @@
+"""One chat turn from start to finish, without any Streamlit code (so it is easy to test).
+
+message -> intent classifier -> session (cache, follow-ups, clarification)
+        -> Cypher template -> the SAME rows and prompt for both models -> log
+"""
+from assistant import intents, llm, log
+from assistant.intents import FOLLOW_UP, UNSURE
+from assistant.retrieval import retrieve
+
+REFUSAL = ("I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, "
+           "circuits, qualifying, pit stops and seasons from 1950 to 2024 that are in my knowledge graph, "
+           "and I can predict podium chances.")
+
+REPHRASE = ("Sorry, I'm not sure what you are asking. Could you rephrase it? For example: "
+            "\"How many podiums did Leclerc get in 2022?\" or \"Who won the 2019 German Grand Prix?\"")
+
+
+def no_progress(text):
+    pass
+
+
+def handle(session, message, models, few_shot=False, progress=no_progress):
+    """Return one assistant turn as a dict. kind is one of:
+    'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'.
+    progress(text) is called before each slow step, so the app can show what is happening."""
+    progress('Understanding your question...')
+    label = intents.classify(message)['label']
+
+    # a reply to our clarifying question, or "And in 2020?", keeps the previous intent
+    if label == FOLLOW_UP or (label == UNSURE and session.pending):
+        intent = None
+    elif label == UNSURE:
+        return {'kind': 'rephrase', 'text': REPHRASE, 'cache': session.cache_view()}
+    else:
+        intent = label
+
+    out = session.turn(intent, message)
+
+    if out['status'] == 'out_of_scope':
+        return {'kind': 'refusal', 'text': REFUSAL, 'cache': session.cache_view()}
+    if out['status'] == 'clarify':
+        options = [text for _, text in session.pending['options']] if session.pending else []
+        return {'kind': 'clarify', 'text': out['question'], 'options': options, 'cache': session.cache_view()}
+    if out['status'] == 'prediction':
+        return {'kind': 'prediction', 'prediction': out, 'message': message, 'cache': session.cache_view()}
+
+    progress('Searching the knowledge graph...')
+    retrieval = retrieve(out['template'], out['params'])
+    entities = session.cache_view()
+    if retrieval['empty']:
+        return {'kind': 'no_data', 'text': retrieval['message'], 'retrieval': retrieval, 'defaults': out['defaults'],
+                'cache': entities}
+
+    # the same question, entities and rows for every model
+    answers = []
+    for model in models:
+        progress(model + ' is writing an answer...')
+        answer = llm.answer(message, out['intent'], entities, retrieval, model, few_shot)
+        log.log_turn(log.turn_record(message, out['intent'], entities, retrieval, answer))
+        answers.append(answer)
+    return {'kind': 'answer', 'answers': answers, 'retrieval': retrieval, 'defaults': out['defaults'], 'cache': entities}

@@ -95,7 +95,7 @@ def direct_reading(retrieval):
 
 
 def with_caveats(text, retrieval):
-    notes = caveats_for(retrieval['template'], retrieval['params'])
+    notes = caveats_for(retrieval['template'], retrieval['params'], retrieval['rows'])
     return text if not notes else text + '\n\n' + '\n'.join(notes)
 
 

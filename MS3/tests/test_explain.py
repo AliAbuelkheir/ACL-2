@@ -49,7 +49,7 @@ class FakeAPI:
 def test_prompt_has_the_required_parts_and_units():
     info, prediction, contributions, base, facts = setup('Norris, Miami 2024')
     _, user = explain.build_prompt(info, prediction, contributions, base, facts)
-    assert 'Predicted podium probability: 34.1%' in user and 'threshold 0.268 = 26.8%' in user
+    assert 'Predicted podium probability: 34.1%' in user and 'threshold 0.2677 = 26.8%' in user
     assert 'pushed the prediction UP' in user and 'pushed the prediction DOWN' in user
     assert 'global SHAP importance' in user and 'Driver age' in user
     assert 'log-odds' in user and 'NOT in percentage points' in user

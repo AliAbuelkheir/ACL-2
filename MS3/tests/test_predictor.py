@@ -50,6 +50,14 @@ def test_no_app_code_calls_fit():
 
 def test_threshold_is_exactly_the_ms1_one():
     assert round(predictor.saved()['threshold'], 3) == 0.268
+    assert predictor.saved()['threshold'] == pytest.approx(0.2677368456, abs=1e-9)   # the exact stored value
+
+
+def test_classification_uses_the_exact_threshold_not_the_rounded_one(monkeypatch):
+    # 0.2678 is above the exact threshold (0.2677...) but below the rounded one (0.268)
+    model = predictor.saved()['model']
+    monkeypatch.setattr(model, 'predict_proba', lambda X: np.array([[1 - 0.2678, 0.2678]]))
+    assert predictor.predict(predictor.prefill(846, 1126)[0])['podium'] is True
 
 
 @pytest.mark.parametrize('case', CASES)

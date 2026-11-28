@@ -1,0 +1,17 @@
+# PitWall theme: light, desaturated surfaces with one strong accent (F1 red) for actions and status
+[theme]
+base = "light"
+primaryColor = "#C8102E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+textColor = "#15151E"
+font = "sans serif"
+
+[server]
+headless = true
+
+[client]
+toolbarMode = "minimal"   # hides the developer "Deploy" button
+
+[browser]
+gatherUsageStats = false

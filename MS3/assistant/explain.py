@@ -54,7 +54,7 @@ def build_prompt(info, prediction, contributions, base, facts):
     lines = [
         'Driver: ' + info['driver'],
         'Race: ' + info['race'],
-        'Predicted podium probability: %.1f%% (model threshold %.3f = %.1f%%, so the predicted class is %s)'
+        'Predicted podium probability: %.1f%% (model threshold %.4f = %.1f%%, so the predicted class is %s)'
         % (100 * prediction['probability'], prediction['threshold'], 100 * prediction['threshold'],
            'podium' if prediction['podium'] else 'no podium'),
         "Model's average starting point before looking at this driver: %.1f%%" % (100 * predictor.sigmoid(base)),

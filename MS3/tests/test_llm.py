@@ -140,6 +140,14 @@ def test_caveats_only_when_relevant(template, params, expected):
     assert caveats.caveats_for(template, params) == expected
 
 
+def test_caveats_follow_the_seasons_the_rows_really_cover():
+    # asked for "all seasons", but Michael Schumacher raced 1991-2012: no sprint note, no early-seasons note
+    rows = [{'driver': 'Michael Schumacher', 'first_season': 1991, 'last_season': 2012}]
+    assert caveats.caveats_for('driver_season_stats', {'year_from': 1950, 'year_to': 2024}, rows) == []
+    rows = [{'driver': 'Max Verstappen', 'first_season': 2015, 'last_season': 2024}]
+    assert caveats.caveats_for('driver_season_stats', {'year_from': 1950, 'year_to': 2024}, rows) == [caveats.SPRINT]
+
+
 # ---------- the grounding checker ----------
 
 def test_checker_accepts_a_faithful_correct_answer():

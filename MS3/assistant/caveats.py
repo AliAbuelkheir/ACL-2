@@ -17,11 +17,19 @@ POINTS_TEMPLATES = {'driver_season_stats', 'constructor_season_stats'}
 PIT_TEMPLATES = {'race_fastest_pit_stops', 'race_pit_stop_summary'}
 
 
-def caveats_for(template, params):
-    """The notes that apply to this template with these parameters."""
+def caveats_for(template, params, rows=None):
+    """The notes that apply to this template with these parameters.
+
+    When the rows say which seasons they really cover (first_season / last_season),
+    those are used: Michael Schumacher's "career" is 1991-2012, so it needs neither
+    the sprint note nor the early-seasons note, even though the query asked 1950-2024.
+    """
     notes = []
     year_from = params.get('year_from', params.get('year'))
     year_to = params.get('year_to', params.get('year'))
+    if rows and rows[0].get('first_season') is not None:
+        year_from = min(r['first_season'] for r in rows)
+        year_to = max(r['last_season'] for r in rows)
 
     if template in PIT_TEMPLATES:
         notes.append(PIT_LANE)

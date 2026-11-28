@@ -61,6 +61,8 @@ MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(r
 WHERE ra.year >= $year_from AND ra.year <= $year_to
 RETURN d.forename + ' ' + d.surname AS driver,
        c.circuit_name AS circuit,
+       min(ra.year) AS first_season,
+       max(ra.year) AS last_season,
        count(r) AS starts,
        sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins,
        sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums,
@@ -78,8 +80,11 @@ RETURN d.forename + ' ' + d.surname AS driver,
 MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)
 MATCH (r)-[:HAS_STATUS]->(s:Status)
 WHERE ra.year >= $year_from AND ra.year <= $year_to
-WITH c, count(r) AS entries, sum(CASE WHEN ''' + CLASSIFIED + ''' THEN 1 ELSE 0 END) AS classified
+WITH c, min(ra.year) AS first_season, max(ra.year) AS last_season, count(r) AS entries,
+     sum(CASE WHEN ''' + CLASSIFIED + ''' THEN 1 ELSE 0 END) AS classified
 RETURN c.constructor_name AS constructor,
+       first_season,
+       last_season,
        entries,
        classified,
        round(toFloat(classified) / entries, 3) AS reliability,

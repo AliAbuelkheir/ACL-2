@@ -28,7 +28,7 @@ def context_parts(question, retrieval, entities):
     Separate pieces matter for names: the extractor keeps one team per text, so a
     podium with three teams must be read row by row.
     """
-    notes = caveats_for(retrieval['template'], retrieval['params'])
+    notes = caveats_for(retrieval['template'], retrieval['params'], retrieval['rows'])
     parts = [question, retrieval['scope'], json.dumps(entities or {}, ensure_ascii=False)] + notes
     for row in retrieval['rows']:
         parts += [str(value) for value in row.values()]

@@ -17,15 +17,33 @@ A Streamlit assistant that answers Formula 1 questions from the Milestone 2 Neo4
 
 3. **Secrets.** Copy `MS3/.env.example` to `MS3/.env` and fill in the Neo4j URI, username, password and the Groq API key. `.env` is ignored by git; no key or password is ever committed.
 
-4. **Tests** (run from the `MS3` folder, with the Aura instance running):
+4. **Run the app** (from the `MS3` folder, with the Aura instance running):
+
+   ```
+   .venv\Scripts\streamlit.exe run app.py
+   ```
+
+   It opens on the **Chat assistant**; the sidebar switches to **Podium prediction**.
+
+5. **Tests** (run from the `MS3` folder, with the Aura instance running):
 
    ```
    .venv\Scripts\python.exe -m pytest tests/
    ```
 
+   `tests/test_app.py` drives the real Streamlit app with Streamlit's `AppTest` (the language model is replaced by a fake there; the live model tests are in `test_llm_live.py` and `test_explain.py`).
+
+## The app
+
+**Chat assistant.** Ask a question in plain English. The answer comes from the knowledge graph and is written by two language models side by side (chosen in the sidebar; both get exactly the same rows and prompt). Each answer panel shows the model id, the time taken and the tokens used. "How this answer was found" opens the retrieval trace: the question type and entities, the Cypher template and its parameters, the raw rows, the prompt, and for race podiums, grid gains and fastest pit stops the subgraph (drawing, node table, edge table, relationship statements). The sidebar shows what the assistant remembers, so follow-ups like "And in 2020?" or "What about Norris?" work. Ambiguous names get a clarifying question with one button per option; questions the graph cannot answer are refused without a trace.
+
+**Podium prediction.** Opened by asking in the chat (e.g. "Predict Norris at the 2024 Miami Grand Prix", fields filled in) or directly from the sidebar (manual entry). The 23 inputs are grouped in five tabs; each shows where its value came from (MS1 pre-race data, entered by you, calculated from your input, or a gray default = training median), with its unit and valid range. Invalid values are refused with a message and the tab is marked. The result shows the podium probability, the class at the MS1 threshold (0.2677), the actual result when the race is known (never used by the model), the SHAP and LIME charts with how to read them, and a plain-language explanation.
+
+If the language model cannot be reached, the app shows "API connection error" and the facts read straight from the graph (or the explanation built from the numbers).
+
 ## The MS1 model is loaded, never trained
 
-`notebooks/00_export_ms1_model.ipynb` repeats the Milestone 1 v2 steps once and saves the logistic regression, its preprocessing (feature order, train medians, mean, std) and the decision threshold (0.268) to `models/`. It stops if the threshold or the validation/test scores differ from Milestone 1. The app only loads these files; it never calls `fit`.
+`notebooks/00_export_ms1_model.ipynb` repeats the Milestone 1 v2 steps once and saves the logistic regression, its preprocessing (feature order, train medians, mean, std) and the decision threshold (0.2677, reported as 0.268 in MS1; the exact stored value is used) to `models/`. It stops if the threshold or the validation/test scores differ from Milestone 1. The app only loads these files; it never calls `fit`.
 
 ## The graph schema is unchanged
 
