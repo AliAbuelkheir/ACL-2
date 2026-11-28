@@ -242,6 +242,55 @@ RETURN ra.name + ' ' + toString(ra.year) AS race,
 ''',
     },
 
+    # ---------- for the podium-prediction view (not one of the 10 question intents) ----------
+
+    # facts for the explanation: only races strictly BEFORE the predicted race
+    'driver_circuit_before': {
+        'intent': 'podium_prediction',
+        'params': ['driver_id', 'circuit_id', 'before_date'],
+        'scope': 'Only races at this circuit strictly before the predicted race.',
+        'cypher': '''
+MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuit_id})
+WHERE ra.date < date($before_date)
+RETURN d.forename + ' ' + d.surname AS driver,
+       c.circuit_name AS circuit,
+       count(r) AS starts_before,
+       sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums_before,
+       sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins_before
+''',
+    },
+    'constructor_reliability_before': {
+        'intent': 'podium_prediction',
+        'params': ['constructor_id', 'before_date'],
+        'scope': "The team's entries in the 3 years strictly before the predicted race.",
+        'cypher': '''
+MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race)
+MATCH (r)-[:HAS_STATUS]->(s:Status)
+WHERE ra.date < date($before_date) AND ra.date >= date($before_date) - duration({years: 3})
+WITH c, count(r) AS entries, sum(CASE WHEN ''' + CLASSIFIED + ''' THEN 1 ELSE 0 END) AS classified
+RETURN c.constructor_name AS constructor,
+       entries,
+       classified,
+       round(100.0 * classified / entries, 1) AS reliability_percent
+''',
+    },
+    # the real finish, shown in the app next to the prediction; it never goes into the model or the prompt
+    'actual_result': {
+        'intent': 'podium_prediction',
+        'params': ['driver_id', 'race_id'],
+        'scope': 'The real result of this race, shown only after the prediction.',
+        'cypher': '''
+MATCH (ra:Race {raceId: $race_id})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver {driverId: $driver_id})
+MATCH (r)-[:HAS_STATUS]->(s:Status)
+RETURN d.forename + ' ' + d.surname AS driver,
+       ra.name + ' ' + toString(ra.year) AS race,
+       r.positionOrder AS finish_order,
+       r.position AS position,
+       s.status AS status
+LIMIT 1
+''',
+    },
+
     # 10. season overview: races, drivers and teams in one season
     'season_overview': {
         'intent': 'season_overview',

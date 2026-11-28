@@ -101,10 +101,11 @@ def with_caveats(text, retrieval):
 
 # ---------- calling a model ----------
 
-def call_model(model, system, user):
-    """One API call. Returns (text, input tokens, output tokens). Raises on any API problem."""
+def call_model(model, system, user, max_tokens=400):
+    """One API call. Returns (text, input tokens, output tokens). Raises on any API problem.
+    max_tokens includes the hidden reasoning tokens of the gpt-oss and Qwen models."""
     from langchain_groq import ChatGroq   # imported here so the rest of the app works without it
-    llm = ChatGroq(model=model, api_key=config.GROQ_API_KEY, temperature=0, max_tokens=400, max_retries=2,
+    llm = ChatGroq(model=model, api_key=config.GROQ_API_KEY, temperature=0, max_tokens=max_tokens, max_retries=2,
                    **MODELS[model]['extra'])
     reply = llm.invoke([SystemMessage(system), HumanMessage(user)])
     usage = reply.usage_metadata or {}

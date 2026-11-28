@@ -62,7 +62,8 @@ ALL_YEARS = {'year_from': 1950, 'year_to': 2024}
 
 def test_exactly_ten_graph_intents_each_with_a_template():
     assert len(INTENTS) == 10 and len(set(INTENTS)) == 10
-    assert {t['intent'] for t in TEMPLATES.values()} == set(INTENTS)
+    # the prediction view has its own read-only queries; every other template belongs to one of the 10 intents
+    assert {t['intent'] for t in TEMPLATES.values()} - {'podium_prediction'} == set(INTENTS)
 
 
 @pytest.mark.parametrize('name', TEMPLATES)
@@ -108,7 +109,7 @@ def test_templates_use_only_properties_that_exist_in_the_graph():
     used = set()
     for t in TEMPLATES.values():
         used |= set(re.findall(r'\b[a-z_]+\.([a-zA-Z_]+)\b', t['cypher']))
-        used |= set(re.findall(r'\{(\w+):', t['cypher']))   # {driverId: $driver_id}
+        used |= set(re.findall(r'(?<!duration\()\{(\w+):', t['cypher']))   # {driverId: $driver_id}, not duration({years: 3})
     assert used <= existing, used - existing
 
 

@@ -96,7 +96,8 @@ def lookups():
         MATCH (c:Circuit) OPTIONAL MATCH (ra:Race)-[:AT_CIRCUIT]->(c)
         RETURN c.circuitId AS id, c.circuit_name AS name, c.circuitRef AS ref, c.circuit_loc AS location,
                min(ra.year) AS first_year, max(ra.year) AS last_year''')
-    races = graph.run('MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit) RETURN ra.raceId AS id, ra.name AS name, ra.year AS year, c.circuitId AS circuit_id')
+    races = graph.run('MATCH (ra:Race)-[:AT_CIRCUIT]->(c:Circuit) RETURN ra.raceId AS id, ra.name AS name, ra.year AS year, '
+                      'toString(ra.date) AS date, c.circuitId AS circuit_id')
 
     by_id = {'driver': {d['id']: d for d in drivers}, 'team': {t['id']: t for t in teams},
              'circuit': {c['id']: c for c in circuits}}
