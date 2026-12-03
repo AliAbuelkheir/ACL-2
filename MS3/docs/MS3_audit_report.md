@@ -5,6 +5,8 @@ Method: code reading, the existing test suite, and a new **probe set** of realis
 
 **Verdict in one paragraph.** The system meets the MS3 requirements and its evaluation is complete and honestly reported. Retrieval is safe and correct for the questions it recognises, and the three larger models turn retrieved rows into correct, faithful answers. The weak point is **understanding real users' wording**: on 22 realistic probe questions, 7 were answered with a confidently wrong scope (a named team or circuit silently dropped, a second question ignored, "who won" read as circuit facts). Our own test sets did not show this because the same person wrote the questions and the rules. One genuine defect breaks a core MS3 flow (typing a first name to answer "Which Schumacher?" is refused), and the app shows a raw error when the database is unreachable, which happened during this audit when the Aura instance paused. Those two should be fixed before submission; the rest can be documented.
 
+**Update (same day):** both defects and the five strongly recommended items were fixed after approval; on the same 22 probe questions there are now **no** confidently wrong answers. See section 7.
+
 ---
 
 ## 1. Phase 1: qualitative evaluation (complete)
@@ -277,7 +279,56 @@ Category: **Defect** (should be fixed), **Accepted** (known limitation acceptabl
 - HCI changes: app tests pass; screenshots taken from a freshly started server.
 - Full test suite: 374 passed, 1 failed, 1 skipped on the first run. The failure was a stage-10 test that checked the dropdown rules of the *blank* rating sheets; rater 1's Excel save removed some of those rules (the values themselves are all valid). The test now checks the sheets, the instructions and the rating values of the completed files; that test file then passed (6 passed, 1 skipped), and the 19 app tests pass on the final `app.py`.
 
-## 7. Still open for MS3 (not part of this audit)
+## 7. Fixes made after the audit (approved 3 December)
+
+The two required fixes and the five strongly recommended ones were implemented one at a time. Each one got a failing regression test first, then the smallest fix, then the related tests. Templates, Cypher, retrieval, prompts, model choice, the MS1 model, SHAP/LIME, the threshold and the MS2 graph are unchanged.
+
+| # | Issue (register ID) | Fix | Regression tests | Commit |
+|---|---|---|---|---|
+| 1 | Typed answer to a clarifying question refused (I2, V9) | `pipeline.understand` checks the pending options before classifying | `test_app.py`: typed "Michael" and "ralf" continue the original question through the real app; a different question instead of the answer is still handled | `7302ce0` |
+| 2 | Raw error when Neo4j is unreachable (U1) | `graph.ERRORS`; the chat turn and the prediction show a plain message; asking again or pressing the button again retries; the actual result is read once with the prediction | `test_app.py`: simulated outage in chat and prediction, no Python error shown, retry works after the database is back | `50197f4` |
+| 3 | Named constraints silently dropped (I1, I4 partly, I5, I6, I8, championships) | new `limits.py`: a team, circuit, race or season the template cannot use, a statistic it does not return, championship titles or "last year" get an explanation instead of other figures; a second question in one message is named in a note | `test_limits.py`: the audit questions (fail on the old code: 10 of 10), plus all 56 QA-set questions keep their outcome | `c1bc007` |
+| 4 | Explanations not checked for invented content (P7) | `explain.unsupported_content`: numbers, names and features not in the prompt get one retry, then the plain explanation built from the verified numbers | `test_explain.py`: retry names the invented value; fallback when it persists; catches ALLaM's 5 of 7 saved explanations; no false alarm on the 21 saved explanations of the larger models | `af9f738` |
+| 5 | Follow-ups could not change the statistic or entity (I3, I4) | `pipeline.follow_up_intent`: "and his poles?" switches to qualifying; a team after driver stats → team stats, a driver after team stats → driver stats, a circuit after driver stats → driver at that circuit; names and seasons kept | `test_limits.py`, `test_app.py`: poles, Ferrari, Monaco, Sainz, 2021 follow-ups and team → driver | `e0a1d10` |
+| 6 | Real password in `MS2/config.txt` (S3) | placeholder restored and the skip-worktree flag removed; the password is now only in the gitignored `MS3/.env`, which the app always used | graph and read-only tests connect with `.env` only; no project file outside `.env` and no commit in the history contains the password | no commit needed |
+| 7 | Unpinned dependencies (S4) | every package pinned to the version installed in the working venv | `pip install --dry-run` installs nothing; `pip check` clean | `3072dae` |
+| 8 | Found in the real-app check: for a two-part message the models got the whole message and wrote that the graph has no pit stop data (false) | the models get only the part that was looked up; the note covers the rest | `test_app.py`: the prompt contains no "pit stop" | `c97fc07` |
+
+**Complete test suite on the final code:** 463 passed, 1 skipped (the "sheets handed out empty" check, which no longer applies), 0 failed. This includes the live tests that call the real models.
+
+**Checked in the real app** (Streamlit in a browser, real Groq models, real Aura graph):
+- the typed "Michael" continues the Monza question (5 wins, 17 starts); screenshot 17
+- "and his poles?" answers with 9 poles for Leclerc in 2022
+- Vettel at Ferrari gets the limitation message
+- the two-part question answers the winner and shows the note; screenshot 18
+- the prediction still shows 34.1%, the actual-result card and the explanation
+- with an unreachable Neo4j address, the chat shows the plain message and no traceback; screenshot 19
+- with an invalid Groq key, both panels show "API connection error" and the facts from the graph, with no traceback
+
+**The 22 probe questions again** (real pipeline):
+
+| | Before | After |
+|---|---|---|
+| Answered correctly | 5 (+1 acceptable) | 7 (one with a note about its second question) |
+| Confidently wrong (wrong scope, wrong statistic or a dropped question) | **7** | **0** |
+| Honest limitation message | 0 | 8 |
+| Refusal | 1 | 1 |
+| Clarifying question | 3 | 1 |
+| Please rephrase | 6 | 5 |
+
+The 8 probe conversations are all correct now, including the typed "Michael", "and his poles?" (qualifying, Leclerc 2022) and "What about Ferrari?" (Ferrari 2022).
+
+**Nothing else changed:** the 56 QA-set questions, the 72 official intent questions and the fresh intent questions were replayed through the pipeline before and after the fixes; all keep exactly the same outcome. The official frozen results and all evaluation notebooks are unchanged. They describe the system as it was evaluated, and no evaluation was rerun.
+
+**Still open (documented, not fixed):**
+
+- **Coverage, not correctness.** Questions without a template still get a limitation, a refusal or "please rephrase": season leader, standings, fastest laps, retirements per race, team poles, a team at one circuit, ages, "tell me about…". 
+- **Forenames are not names.** "Max" is ambiguous, so it is never guessed.
+- **Multi-part questions.** Only the first part is answered; the note asks the user to send the rest.
+- **The explanation guard matches numbers exactly.** A number that also appears in a feature label ("last 10 races") cannot be told apart from an invented "10th place". A rounded figure ("about 34%") would be treated as new and fall back. Neither happened in the saved explanations of the three larger models.
+- **New messages can still be rare false alarms.** The limitation check reads keywords like "win" and "points": a head-to-head question phrased as "who won more often" now gets an explanation instead of the ahead counts. None of the evaluation questions is affected.
+
+## 8. Still open for MS3 (not part of this audit)
 
 - Stage 11: README sections and the report material, including the **system architecture diagram** MS3 section 6 asks for.
 - Pushing the `Milestone3` branch and making the repository public only at the evaluation.
