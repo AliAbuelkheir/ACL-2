@@ -144,6 +144,18 @@ def test_ambiguous_name_is_asked_and_answered_with_a_button(fake):
     assert last_turn(at)['retrieval']['params']['driver_id'] == 30
 
 
+def test_follow_up_can_change_the_statistic_and_the_entity(fake):
+    at = ask(open_app(), 'How many podiums did Leclerc get in 2022?')
+    at = ask(at, 'and his poles?')
+    assert last_turn(at)['retrieval']['template'] == 'driver_qualifying'
+    at = ask(at, 'What about Ferrari?')   # team poles: no template, so it is explained, not answered
+    assert last_turn(at)['kind'] == 'limitation'
+    at = ask(open_app(), 'How many podiums did Leclerc get in 2022?')
+    at = ask(at, 'What about Ferrari?')
+    assert last_turn(at)['retrieval']['params'] == {'constructor_id': 6, 'year_from': 2022, 'year_to': 2022}
+    assert 'Ferrari' in sidebar_text(at)
+
+
 @pytest.mark.parametrize('reply, driver_id', [('Michael', 30), ('ralf', 23)])
 def test_typed_answer_to_a_clarifying_question_continues_the_question(fake, reply, driver_id):
     # audit defect: a typed "Michael" was refused as out of scope (the classifier ran before the

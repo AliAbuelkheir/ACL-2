@@ -57,6 +57,40 @@ def test_a_season_that_is_not_relative_still_works():
     assert last('How many races were in the 2021 season?')['kind'] == 'ready'
 
 
+# ---------- audit fix 5: follow-ups that change the statistic or the entity ----------
+
+@pytest.mark.parametrize('follow_up, template, params', [
+    # was: the podium figures again
+    ('and his poles?', 'driver_qualifying', {'driver_id': 844, 'year_from': 2022, 'year_to': 2022}),
+    # was: Ferrari ignored, Leclerc's figures again
+    ('What about Ferrari?', 'constructor_season_stats', {'constructor_id': 6, 'year_from': 2022, 'year_to': 2022}),
+    ('What about Monaco?', 'driver_circuit_record', {'driver_id': 844, 'circuit_id': 6, 'year_from': 2022, 'year_to': 2022}),
+    ('And Sainz?', 'driver_season_stats', {'driver_id': 832, 'year_from': 2022, 'year_to': 2022}),
+    ('And in 2021?', 'driver_season_stats', {'driver_id': 844, 'year_from': 2021, 'year_to': 2021}),
+])
+def test_follow_up_changes_what_it_names_and_keeps_the_rest(follow_up, template, params):
+    turn = last('How many podiums did Leclerc get in 2022?', follow_up)
+    assert turn['kind'] == 'ready'
+    assert turn['retrieval']['template'] == template and turn['retrieval']['params'] == params
+
+
+def test_follow_up_from_a_team_back_to_a_driver():
+    turn = last('How many points did Ferrari score in 2022?', 'What about Leclerc?')
+    assert turn['retrieval']['template'] == 'driver_season_stats'
+    assert turn['retrieval']['params'] == {'driver_id': 844, 'year_from': 2022, 'year_to': 2022}
+
+
+def test_follow_up_keeps_the_race_and_the_head_to_head_team():
+    assert last('Who won the 2019 German Grand Prix?', 'What about Monaco?')['retrieval']['params'] == {'race_id': 1015}   # Monaco GP 2019
+    turn = last('Who finished ahead more often, Norris or Ricciardo at McLaren?', 'And Sainz?')
+    assert turn['retrieval']['params']['driver2_id'] == 832 and turn['retrieval']['params']['constructor_id'] == 1
+
+
+def test_follow_up_the_templates_cannot_answer_is_explained():
+    turn = last('How reliable was Williams between 2014 and 2021?', 'What about Monaco?')
+    assert turn['kind'] == 'limitation' and 'one circuit' in turn['text']
+
+
 # no false alarms: every question of our QA set still gets the same outcome as before the fix
 QA = json.load(open('data/eval/qa_testset.json', encoding='utf-8'))
 EXPECTED_KIND = {'answer': 'ready', 'refusal': 'refusal', 'no_data': 'no_data', 'clarify': 'clarify'}

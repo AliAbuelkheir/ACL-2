@@ -7,7 +7,10 @@ understand() does everything before the language model; handle() adds the models
 The evaluation uses understand() to replay earlier turns of a conversation without
 spending model calls on them.
 """
-from assistant import intents, limits, llm, log
+import re
+
+from assistant import entities, intents, limits, llm, log
+from assistant.entities import norm
 from assistant.intents import FOLLOW_UP, UNSURE
 from assistant.session import OUT_OF_SCOPE
 from assistant.retrieval import retrieve
@@ -47,11 +50,33 @@ def understand(session, message, progress=no_progress):
         topic = limits.unsupported_topic(message) if label != OUT_OF_SCOPE else None
         if topic:
             return {'kind': 'limitation', 'text': topic, 'label': label, 'cache': session.cache_view()}
+        if label == FOLLOW_UP and session.intent:
+            # "and his poles?" / "What about Ferrari?": change the question type, keep the names and seasons
+            session.intent = follow_up_intent(session, message) or session.intent
 
     turn = understand_one(session, message, label, progress)
     if note:
         turn['note'] = note
     return turn
+
+
+# a follow-up that names something the current question type cannot use, and the type that can
+SWITCH_FOR = {('driver_season_stats', 'team'): 'constructor_season_stats',
+              ('constructor_season_stats', 'driver'): 'driver_season_stats',
+              ('driver_season_stats', 'circuit'): 'driver_circuit_record'}
+
+
+def follow_up_intent(session, message):
+    """The question type a follow-up switches to, or None to keep the cached one."""
+    rest = re.sub(intents.FOLLOW_UP_START, '', norm(message)).strip()   # "and his poles" -> "his poles"
+    asked = intents.classify(rest)['label'] if rest else None
+    if asked in intents.GRAPH_INTENTS and asked != session.intent:
+        return asked   # it asks for another statistic
+    found = entities.extract(message)
+    named = [kind for kind in ('team', 'circuit') if kind in found] + (['driver'] if 'drivers' in found else [])
+    if len(named) == 1:
+        return SWITCH_FOR.get((session.intent, named[0]))
+    return None
 
 
 def understand_one(session, message, label, progress):
