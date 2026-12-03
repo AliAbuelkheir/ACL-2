@@ -10,6 +10,7 @@ spending model calls on them.
 from assistant import intents, llm, log
 from assistant.intents import FOLLOW_UP, UNSURE
 from assistant.retrieval import retrieve
+from assistant.session import pick_option
 
 REFUSAL = ("I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, "
            "circuits, qualifying, pit stops and seasons from 1950 to 2024 that are in my knowledge graph, "
@@ -27,7 +28,11 @@ def understand(session, message, progress=no_progress):
     """Classify, update the session and retrieve. Returns a turn dict whose kind is one of
     'ready' (rows to be answered by the models), 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'."""
     progress('Understanding your question...')
-    label = intents.classify(message)['label']
+    # read the answer to our clarifying question first: "Michael" alone looks out of scope to the classifier
+    if session.pending and pick_option(session.pending['options'], message) is not None:
+        label = FOLLOW_UP
+    else:
+        label = intents.classify(message)['label']
 
     # a reply to our clarifying question, or "And in 2020?", keeps the previous intent
     if label == FOLLOW_UP or (label == UNSURE and session.pending):

@@ -143,6 +143,26 @@ def test_ambiguous_name_is_asked_and_answered_with_a_button(fake):
     assert last_turn(at)['retrieval']['params']['driver_id'] == 30
 
 
+@pytest.mark.parametrize('reply, driver_id', [('Michael', 30), ('ralf', 23)])
+def test_typed_answer_to_a_clarifying_question_continues_the_question(fake, reply, driver_id):
+    # audit defect: a typed "Michael" was refused as out of scope (the classifier ran before the
+    # pending question was read); the buttons worked only because they send the full name
+    at = ask(open_app(), 'How many wins did Schumacher have at Monza?')
+    assert last_turn(at)['kind'] == 'clarify'
+    at = ask(at, reply)
+    assert last_turn(at)['kind'] == 'answer'
+    assert last_turn(at)['retrieval']['template'] == 'driver_circuit_record'
+    assert last_turn(at)['retrieval']['params']['driver_id'] == driver_id
+
+
+def test_a_new_question_instead_of_the_clarification_answer_is_still_handled(fake):
+    at = ask(open_app(), 'How many wins did Schumacher have at Monza?')
+    at = ask(at, 'Who is the best footballer in the world?')
+    assert last_turn(at)['kind'] == 'refusal'
+    at = ask(at, 'How many podiums did Leclerc get in 2022?')
+    assert last_turn(at)['kind'] == 'answer' and last_turn(at)['retrieval']['params']['driver_id'] == 844
+
+
 def test_out_of_scope_is_refused_without_trace_and_keeps_the_cache(fake):
     at = ask(open_app(), 'How many podiums did Leclerc get in 2022?')
     before = sidebar_text(at)
