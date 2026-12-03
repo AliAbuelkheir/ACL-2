@@ -7,18 +7,18 @@ matplotlib==3.11.2
 seaborn==0.13.2
 shap==0.54.1
 lime==0.2.0.1
-joblib
+joblib==1.6.0
 
-# MS3
-neo4j
-streamlit
-sentence-transformers
-langchain-groq
-python-dotenv
-networkx
+# MS3 (the versions all tests and the evaluation ran with)
+neo4j==6.4.1
+streamlit==1.67.0
+sentence-transformers==6.3.0
+langchain-groq==1.2.1
+python-dotenv==1.2.4
+networkx==3.7
 
 # notebooks and tests
-ipykernel
-nbconvert
-pytest
-openpyxl
+ipykernel==7.4.0
+nbconvert==7.17.2
+pytest==9.2.0
+openpyxl==3.1.5
