@@ -264,6 +264,10 @@ def show_turn(turn, index, latest):
             st.markdown('🔁 ' + turn['text'])
         elif kind == 'db_error':
             st.error(turn['text'])
+        elif kind == 'limitation':
+            st.markdown('ℹ️ ' + turn['text'])
+        if turn.get('note'):   # a second question in the same message that was not answered
+            st.info(turn['note'])
         elif kind == 'prediction':
             context = st.session_state.prediction_context or {}
             label = (context.get('info') or {}).get('race', 'the race')

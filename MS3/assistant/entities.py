@@ -51,7 +51,7 @@ COUNTRY_TO_GP = {
 # "Imola GP" is left out on purpose: both the San Marino and the Emilia Romagna GP were held there,
 # so Imola + a year is looked up as circuit + season instead
 
-DRIVER_NICKNAMES = {'checo': 'perez', 'kimi': 'raikkonen', 'schumi': 'michael_schumacher'}
+DRIVER_NICKNAMES = {'checo': 'perez', 'kimi': 'raikkonen', 'schumi': 'michael_schumacher', 'ham': 'hamilton'}
 
 # real surnames that are also everyday words; they only count as part of a full name
 COMMON_WORD_SURNAMES = {'driver', 'speed', 'may', 'green', 'cross', 'ward', 'bell', 'brown', 'rose'}

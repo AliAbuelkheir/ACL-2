@@ -7,8 +7,9 @@ understand() does everything before the language model; handle() adds the models
 The evaluation uses understand() to replay earlier turns of a conversation without
 spending model calls on them.
 """
-from assistant import intents, llm, log
+from assistant import intents, limits, llm, log
 from assistant.intents import FOLLOW_UP, UNSURE
+from assistant.session import OUT_OF_SCOPE
 from assistant.retrieval import retrieve
 from assistant.session import pick_option
 
@@ -26,14 +27,34 @@ def no_progress(text):
 
 def understand(session, message, progress=no_progress):
     """Classify, update the session and retrieve. Returns a turn dict whose kind is one of
-    'ready' (rows to be answered by the models), 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'."""
+    'ready' (rows to be answered by the models), 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction',
+    'limitation' (we can only answer part of it, so we explain instead). A 'note' is added when
+    the message held a second question that was not answered."""
     progress('Understanding your question...')
+    note = None
     # read the answer to our clarifying question first: "Michael" alone looks out of scope to the classifier
     if session.pending and pick_option(session.pending['options'], message) is not None:
         label = FOLLOW_UP
     else:
         label = intents.classify(message)['label']
+        parts = limits.split_questions(message)
+        if len(parts) > 1 and intents.classify(parts[0])['label'] != intents.classify(' '.join(parts[1:]))['label']:
+            # two different questions: answer the first one and say so about the rest
+            note = ('Your message asks more than one thing. I only answered the first part; please ask this '
+                    'part separately: "%s"' % ' '.join(parts[1:]))
+            message = parts[0]
+            label = intents.classify(message)['label']
+        topic = limits.unsupported_topic(message) if label != OUT_OF_SCOPE else None
+        if topic:
+            return {'kind': 'limitation', 'text': topic, 'label': label, 'cache': session.cache_view()}
 
+    turn = understand_one(session, message, label, progress)
+    if note:
+        turn['note'] = note
+    return turn
+
+
+def understand_one(session, message, label, progress):
     # a reply to our clarifying question, or "And in 2020?", keeps the previous intent
     if label == FOLLOW_UP or (label == UNSURE and session.pending):
         intent = None
@@ -46,11 +67,21 @@ def understand(session, message, progress=no_progress):
 
     if out['status'] == 'out_of_scope':
         return {'kind': 'refusal', 'text': REFUSAL, 'label': label, 'cache': session.cache_view()}
+    if out['status'] == 'clarify' and out['intent'] and session.template and not session.pending:
+        # "Who was on pole at Monza in 2021?": don't ask for a driver when Monza could not be used anyway
+        limit = limits.partial_answer(session.template, session.named_now, session.cache, message)
+        if limit:
+            return {'kind': 'limitation', 'text': limit, 'label': label, 'cache': session.cache_view()}
     if out['status'] == 'clarify':
         options = [text for _, text in session.pending['options']] if session.pending else []
         return {'kind': 'clarify', 'text': out['question'], 'options': options, 'label': label, 'cache': session.cache_view()}
     if out['status'] == 'prediction':
         return {'kind': 'prediction', 'prediction': out, 'message': message, 'label': label, 'cache': session.cache_view()}
+
+    # something the user named or asked for that this template cannot give: explain, never substitute
+    limit = limits.partial_answer(out['template'], session.named_now, session.cache, message)
+    if limit:
+        return {'kind': 'limitation', 'text': limit, 'label': label, 'cache': session.cache_view()}
 
     progress('Searching the knowledge graph...')
     retrieval = retrieve(out['template'], out['params'])

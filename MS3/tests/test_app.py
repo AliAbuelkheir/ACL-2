@@ -190,6 +190,15 @@ def test_api_failure_shows_the_error_and_the_facts_in_both_panels(monkeypatch):
     assert len(readings) == 2 and 'simulated outage' not in ' '.join(m.value for m in at.markdown)
 
 
+def test_unsupported_part_is_explained_and_a_second_question_is_flagged(fake):
+    at = ask(open_app(), 'How many races did Vettel win at Ferrari?')
+    assert last_turn(at)['kind'] == 'limitation' and not fake.calls      # no model asked, no wrong figures
+    assert any('not limited to one team (Ferrari)' in m.value for m in at.markdown)
+    at = ask(at, 'Who won the 2019 German GP and what was the fastest pit stop?')
+    assert last_turn(at)['kind'] == 'answer'
+    assert any('please ask this part separately' in i.value for i in at.info)
+
+
 def graph_down(*args, **kwargs):
     raise ServiceUnavailable('simulated outage: cannot resolve the Aura address')
 
