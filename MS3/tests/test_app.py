@@ -209,6 +209,8 @@ def test_unsupported_part_is_explained_and_a_second_question_is_flagged(fake):
     at = ask(at, 'Who won the 2019 German GP and what was the fastest pit stop?')
     assert last_turn(at)['kind'] == 'answer'
     assert any('please ask this part separately' in i.value for i in at.info)
+    # the models only get the part that was looked up, so they cannot claim the pit stops are missing
+    assert fake.calls and all('pit stop' not in user for _, _, user in fake.calls)
 
 
 def graph_down(*args, **kwargs):

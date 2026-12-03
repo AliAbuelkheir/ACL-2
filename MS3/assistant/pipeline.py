@@ -55,6 +55,7 @@ def understand(session, message, progress=no_progress):
             session.intent = follow_up_intent(session, message) or session.intent
 
     turn = understand_one(session, message, label, progress)
+    turn['question'] = message   # the part that was answered; the models get only this part
     if note:
         turn['note'] = note
     return turn
@@ -119,7 +120,7 @@ def understand_one(session, message, label, progress):
 
 def handle(session, message, models, few_shot=False, progress=no_progress):
     """Return one assistant turn as a dict. kind is one of:
-    'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction'."""
+    'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction', 'limitation'."""
     turn = understand(session, message, progress)
     if turn['kind'] != 'ready':
         return turn
@@ -128,7 +129,7 @@ def handle(session, message, models, few_shot=False, progress=no_progress):
     answers = []
     for model in models:
         progress(model + ' is writing an answer...')
-        answer = llm.answer(message, turn['intent'], turn['cache'], turn['retrieval'], model, few_shot)
+        answer = llm.answer(turn['question'], turn['intent'], turn['cache'], turn['retrieval'], model, few_shot)
         log.log_turn(log.turn_record(message, turn['intent'], turn['cache'], turn['retrieval'], answer))
         answers.append(answer)
     return dict(turn, kind='answer', answers=answers)
