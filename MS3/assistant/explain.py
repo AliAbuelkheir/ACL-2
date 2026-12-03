@@ -88,9 +88,15 @@ RETRY_NOTE = ('\n\nYour previous explanation used causal words (such as "because
               'words: describe what the model relies on, never what causes a podium.')
 
 
+def unsupported_note(unsupported):
+    return ('\n\nYour previous explanation mentioned things that are NOT in the information above: ' +
+            '; '.join(unsupported) + '. Explain again using only the information above, without them.')
+
+
 def explain(info, prediction, contributions, base, facts, model):
-    """Explain with one model. Causal wording gets one retry; if it is still there, the plain
-    fallback text is shown instead. API failures show 'API connection error' + the fallback."""
+    """Explain with one model. Causal wording, or numbers, names or features that are not in the
+    prompt (audit fix), get one retry; if a problem is still there, the plain fallback text built
+    from the verified numbers is shown instead. API failures show 'API connection error' + the fallback."""
     system, user = build_prompt(info, prediction, contributions, base, facts)
     result = {'model': model, 'prompt': system + '\n\n' + user, 'error': None, 'latency_s': None,
               'input_tokens': None, 'output_tokens': None, 'retried': False}
@@ -98,11 +104,15 @@ def explain(info, prediction, contributions, base, facts, model):
     try:
         text, result['input_tokens'], result['output_tokens'] = llm.call_model(model, system, user, MAX_TOKENS)
         result['first_draft'] = text   # kept for the evaluation: how often the first draft is causal
-        if causal_phrases(text):
+        unsupported = unsupported_content(text, user)
+        if causal_phrases(text) or unsupported:
             result['retried'] = True
-            text, _, _ = llm.call_model(model, system, user + RETRY_NOTE, MAX_TOKENS)
+            note = (RETRY_NOTE if causal_phrases(text) else '') + (unsupported_note(unsupported) if unsupported else '')
+            text, _, _ = llm.call_model(model, system, user + note, MAX_TOKENS)
         if causal_phrases(text):
             result['explanation'], result['source'] = fallback_explanation(prediction, contributions), 'fallback (causal wording)'
+        elif unsupported_content(text, user):
+            result['explanation'], result['source'] = fallback_explanation(prediction, contributions), 'fallback (unsupported content)'
         else:
             result['explanation'], result['source'] = text, 'model'
     except Exception:
@@ -117,6 +127,26 @@ def explain(info, prediction, contributions, base, facts, model):
 
 def causal_phrases(text):
     return re.findall(CAUSAL, text, flags=re.I)
+
+
+def unsupported_content(text, user):
+    """Numbers, names and features in an explanation that are not in what the model was given (empty = faithful).
+    Same rules as the evaluation (notebook 07) and the chat guard: only the context counts, not the
+    instructions, which hold an example number ("about 2.3")."""
+    from assistant import grounding   # imported here: grounding needs the entity lookups from the graph
+    context = user.split(TASK)[0]
+    numbers = grounding.numbers_in(text) - grounding.numbers_in(context)
+    known = set().union(*[grounding.names_in(line) for line in context.splitlines()])
+    # "Lewis" alone means Lewis Hamilton here, not the driver Jackie Lewis
+    named_text = text
+    for kind, i in known:
+        for word in llm.entity_name(kind, i).split() if kind == 'driver' else []:
+            named_text = re.sub(r'\b%s\b' % re.escape(word), ' ', named_text)
+    names = [group for group in grounding.name_groups(named_text) if not group & known]
+    features = [f for f in features_named(text) if f not in features_named(context)]
+    return (['%g' % n for n in sorted(numbers)]
+            + [', '.join(sorted({llm.entity_name(kind, i) for kind, i in group})) for group in names]
+            + [predictor.FEATURES[f][0] for f in features])
 
 
 def features_named(text):
