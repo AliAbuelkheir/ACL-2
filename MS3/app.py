@@ -39,6 +39,14 @@ html, body, [class*="css"], .stMarkdown, .stButton button, input, textarea { fon
 /* default (training median) inputs are shown in gray, as MS3 asks; the caption under them also says so in words */
 [class*="st-key-src-default"] label p, [class*="st-key-src-default"] input { color: #6B7280 !important; }
 [class*="st-key-src-default"] input { background-color: #F9FAFB !important; font-style: italic; }
+/* the chat box's focus border used the red accent, which reads as an error; a selected box is shown in dark gray */
+[data-testid="stChatInput"] > div, [data-testid="stChatInput"] > div:focus-within { border-color: #6B7280 !important; }
+/* sidebar captions: slightly larger and darker for readability (contrast) without widening the sidebar */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] .stRadio div[data-testid="stCaptionContainer"] p { font-size: 0.95rem !important; color: #374151 !important; }
+/* the real race result is shown apart from the model's prediction: muted, with its own heading */
+.pw-actual { color: #4B5563; font-weight: 600; }
+.pw-actual-card { border-left: 3px solid #D1D5DB; padding-left: 14px; }
 </style>
 ''', unsafe_allow_html=True)
 
@@ -66,6 +74,21 @@ GROUPS = {
     'Race context': ['driver_age', 'home_race', 'season_progress', 'circuit_podium_rate_for_grid_group'],
 }
 MANY_DEFAULTS = 5   # from this many typical values on, the result gets a clear warning
+
+# plain-language examples for the help icons of the more technical inputs (help text only)
+HELP_EXAMPLES = {
+    'grid_position_relative': 'Example: grid 5 in a 20-car race is 5 / 20 = 0.25; small numbers mean near the front.',
+    'grid_penalty_places': 'Example: qualified 3rd but started 8th after an engine penalty = +5. Usually 0.',
+    'qualifying_gap_to_pole_percent': 'Example: 0.5 means the best qualifying lap was half a percent slower than pole.',
+    'driver_points_share_before_race': "Example: 100 points while the leader has 200 = 0.5. The leader is 1.",
+    'constructor_points_share_before_race': "Example: 300 points while the leading team has 400 = 0.75. The leading team is 1.",
+    'circuit_podium_rate_for_grid_group': 'Grid groups are starting places 1-3, 4-6, 7-10 and 11+. Example: 0.6 means 6 in 10 '
+                                          'earlier starters from this group finished on the podium at this circuit.',
+    'season_progress': 'Example: round 11 of a 22-round season = 0.5; the last race of the season is 1.',
+    'driver_retirement_rate_last_10_races': 'Example: did not finish 2 of the last 10 races = 0.2.',
+    'constructor_mechanical_retirement_rate_last_10_races': "Example: 0.1 means one in ten of the team's cars stopped with a "
+                                                            'technical failure (engine, gearbox...) over its last 10 races.',
+}
 
 
 def model_label(model):
@@ -376,6 +399,8 @@ def feature_input(feature, context):
     value = context['values'][feature]
     version = st.session_state.form_version
     help_text = '%s. Valid range: %g to %g.' % (unit[0].upper() + unit[1:], low, high)
+    if feature in HELP_EXAMPLES:
+        help_text += ' ' + HELP_EXAMPLES[feature]
     # the container key carries the source, so CSS can gray out the default fields
     with st.container(key='src-%s-%d-%s' % (source, version, feature)):
         if kind in ('count', 'yes/no'):
@@ -424,11 +449,11 @@ def show_prediction(context, result):
 
     one, two, three = st.columns(3)
     with one:
-        st.markdown('**Podium probability**')
+        st.markdown('**Podium probability** (model prediction)')
         st.markdown('<div class="pw-big">%.1f%%</div>' % (100 * prediction['probability']), unsafe_allow_html=True)
         st.caption('How likely the model thinks a top-3 finish is.')
     with two:
-        st.markdown('**Predicted class**')
+        st.markdown('**Predicted class** (model prediction)')
         if prediction['podium']:
             st.markdown('<div class="pw-big">🏆 Podium</div>', unsafe_allow_html=True)
         else:
@@ -436,14 +461,17 @@ def show_prediction(context, result):
         st.caption('Podium when the probability is at least %.4f (%.1f%%), the threshold chosen in Milestone 1. '
                    'It is low because podiums are rare: 3 of about 20 drivers.' % (threshold, 100 * threshold))
     with three:
-        st.markdown('**Actual result**')
+        # kept visually apart from the prediction: its own heading, a muted colour and a side rule
+        st.markdown('<div class="pw-actual-card"><b>Actual result</b> (what really happened)</div>', unsafe_allow_html=True)
         actual = predictor.actual_result(context['driver_id'], context['race_id']) if context['driver_id'] else None
         if actual:
-            finish = 'P%s' % actual['position'] if actual['position'] else 'not classified'
-            st.markdown('<div class="pw-big">%s</div>' % finish, unsafe_allow_html=True)
+            finish = '🏁 P%s' % actual['position'] if actual['position'] else '🏁 not classified'
+            st.markdown('<div class="pw-actual-card"><div class="pw-big"><span class="pw-actual">%s</span></div></div>' % finish,
+                        unsafe_allow_html=True)
             st.caption('%s · %s. Shown for comparison only; the model never sees it.' % (actual['race'], actual['status']))
         else:
-            st.markdown('<div class="pw-big">–</div>', unsafe_allow_html=True)
+            st.markdown('<div class="pw-actual-card"><div class="pw-big"><span class="pw-actual">–</span></div></div>',
+                        unsafe_allow_html=True)
             st.caption('Not available: this race is not in the knowledge graph, or no driver and race were chosen.')
 
     left, right = st.columns([1.15, 1])
@@ -486,18 +514,24 @@ def show_prediction(context, result):
 
 def bar_chart(labels, numbers, xlabel, number_format):
     """One horizontal bar chart style for SHAP and LIME: green right, red left, the number on each bar
-    (so the direction is never shown by colour alone)."""
-    fig, ax = plt.subplots(figsize=(7, 4.6))
+    (so the direction is never shown by colour alone). Fonts are sized for the half-width column the
+    chart is shown in, and long labels are wrapped onto two lines."""
+    import textwrap
+    labels = ['\n'.join(textwrap.wrap(label, 34)) for label in labels]
+    fig, ax = plt.subplots(figsize=(7, 6))
     colors = ['#00857C' if v > 0 else '#C8102E' for v in numbers]
     ax.barh(labels, numbers, color=colors)
     for y, v in enumerate(numbers):
-        ax.text(v, y, ' ' + number_format % v + ' ', va='center', ha='left' if v > 0 else 'right', fontsize=9)
+        ax.text(v, y, ' ' + number_format % v + ' ', va='center', ha='left' if v > 0 else 'right', fontsize=12)
     ax.axvline(0, color='#15151E', linewidth=0.8)
-    ax.set_xlabel(xlabel, fontsize=9)
+    ax.set_xlabel(xlabel, fontsize=12)
     ax.spines[['top', 'right']].set_visible(False)
-    ax.tick_params(axis='y', labelsize=9)
-    lo, hi = ax.get_xlim()
-    ax.set_xlim(min(lo, -abs(hi) * 0.2) * 1.3, max(hi, abs(lo) * 0.2) * 1.3)
+    ax.tick_params(axis='y', labelsize=12)
+    ax.tick_params(axis='x', labelsize=11)
+    # room on both sides for the numbers, so a short bar's label never runs into the axis labels
+    lo, hi = min(min(numbers), 0), max(max(numbers), 0)
+    span = (hi - lo) or 1
+    ax.set_xlim(lo - 0.3 * span, hi + 0.25 * span)
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
