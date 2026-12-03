@@ -478,4 +478,4 @@ R159  [Circuit facts]  Where is Interlagos?
 R160  [Driver record at a circuit]  How many times did Michael Schumacher start at Monza?
       Michael Schumacher started 17 times at Autodromo Nazionale di Monza. This figure covers Grand Prix starts at this circuit between 1991 and 2012.
 
-160 answers written to C:\Users\LAP TREND\Downloads\ACL-2\MS3\data\eval\qualitative
+160 answers written to MS3\data\eval\qualitative
