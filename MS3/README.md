@@ -338,7 +338,7 @@ cd MS3
 |---|---|---|
 | `00_export_ms1_model` | exports the MS1 model and preprocessing to `models/` and checks the MS1 scores | no (**re-running rewrites `models/`**) |
 | `01_intent_eval` | both classifiers on the 72 official questions: accuracy, confusion matrices, deployed choice | no |
-| `02_llm_grounding_check` | first grounding check (preliminary, stage 7) | no |
+| `02_llm_grounding_check` | first grounding check (preliminary, stage 7; the reported numbers are frozen in `data/eval/preliminary/`) | **yes**, 64 live answers; a re-run gives different numbers because the answers are new and the faithfulness guard now applies |
 | `03_prediction_cases` | the 7 prediction cases and their explanations | yes (explanations) |
 | `04_intent_improvement` | the classifier fix, judged on 36 fresh questions | no |
 | `05_llm_eval` | 4 models × zero-/few-shot on the QA set: correctness, faithfulness, refusals, latency, tokens, error analysis | no (reads `data/eval/raw/`) |
