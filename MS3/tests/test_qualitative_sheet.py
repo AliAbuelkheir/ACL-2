@@ -35,14 +35,20 @@ def test_raters_cannot_see_which_model_wrote_an_answer(sheets):
     assert not any(name in text for name in ('gpt-oss', 'qwen', 'allam', 'openai', 'alibaba', 'sdaia'))
 
 
-def test_workbook_has_instructions_rubric_and_dropdowns():
-    wb = load_workbook(FOLDER + 'qualitative_rater1.xlsx')
-    assert wb.sheetnames == ['Instructions', 'Rubric and examples', 'Ratings']
-    rules = {str(v.sqref): v for v in wb['Ratings'].data_validations.dataValidation}
-    assert rules['F2:F161'].type == 'whole' and (rules['F2:F161'].formula1, rules['F2:F161'].formula2) == ('1', '5')
-    assert rules['G2:G161'].type == 'list' and rules['G2:G161'].formula1 == '"Yes,No"'
-    instructions = ' '.join(str(c.value) for c in wb['Instructions']['A'] if c.value)
-    assert 'Work ALONE' in instructions and 'Do not check whether the numbers are correct' in instructions
+def test_workbook_has_instructions_and_rubric():
+    # the dropdowns were checked on the blank sheets before hand-out; rater 1's Excel save dropped some of them,
+    # so the completed files are checked by their values instead (next test)
+    for r in RATERS:
+        wb = load_workbook(FOLDER + 'qualitative_%s.xlsx' % r)
+        assert wb.sheetnames == ['Instructions', 'Rubric and examples', 'Ratings']
+        instructions = ' '.join(str(c.value) for c in wb['Instructions']['A'] if c.value)
+        assert 'Work ALONE' in instructions and 'Do not check whether the numbers are correct' in instructions
+
+
+def test_completed_ratings_are_valid(sheets):
+    for sheet in sheets.values():
+        assert sheet['Fluency (1-5)'].isin([1, 2, 3, 4, 5]).all()
+        assert sheet['Causal language (Yes/No)'].isin(['Yes', 'No']).all()
 
 
 def test_results_notebook_only_computes_when_complete():
