@@ -6,9 +6,10 @@ simulate an outage); the graph, the classifier, the session and the predictor ar
 from pathlib import Path
 
 import pytest
+from neo4j.exceptions import ServiceUnavailable
 from streamlit.testing.v1 import AppTest
 
-from assistant import llm
+from assistant import graph, llm
 
 APP = str(Path(__file__).resolve().parents[1] / 'app.py')
 SUBMIT = 'FormSubmitter:prediction_form-Predict podium chance'
@@ -187,6 +188,44 @@ def test_api_failure_shows_the_error_and_the_facts_in_both_panels(monkeypatch):
     assert [e.value for e in at.error] == ['API connection error', 'API connection error']
     readings = [m.value for m in at.markdown if 'podiums: 11' in m.value]
     assert len(readings) == 2 and 'simulated outage' not in ' '.join(m.value for m in at.markdown)
+
+
+def graph_down(*args, **kwargs):
+    raise ServiceUnavailable('simulated outage: cannot resolve the Aura address')
+
+
+def all_text(at):
+    return ' '.join(e.value for e in list(at.markdown) + list(at.error) + list(at.info))
+
+
+def test_graph_outage_in_the_chat_shows_a_friendly_message_and_a_retry_works(fake, monkeypatch):
+    # audit defect: a paused Aura instance showed a raw Python traceback
+    real_run = graph.run
+    at = open_app()
+    monkeypatch.setattr(graph, 'run', graph_down)
+    at = ask(at, 'How many podiums did Leclerc get in 2022?')
+    assert last_turn(at)['kind'] == 'db_error' and not fake.calls
+    assert any('knowledge graph' in e.value and 'try again' in e.value for e in at.error)
+    assert 'simulated outage' not in all_text(at) and 'Traceback' not in all_text(at)
+    monkeypatch.setattr(graph, 'run', real_run)   # the database is back
+    at = ask(at, 'How many podiums did Leclerc get in 2022?')
+    assert last_turn(at)['kind'] == 'answer'
+
+
+def test_graph_outage_in_the_prediction_shows_a_friendly_message_and_a_retry_works(fake, monkeypatch):
+    real_run = graph.run
+    at = ask(open_app(), 'Predict Norris at the 2024 Miami Grand Prix')
+    monkeypatch.setattr(graph, 'run', graph_down)
+    at.button(key=SUBMIT).click().run()
+    assert not at.exception
+    assert any('knowledge graph' in e.value for e in at.error)
+    assert not [m for m in at.markdown if '<div class="pw-big">' in m.value]
+    monkeypatch.setattr(graph, 'run', real_run)
+    at.button(key=SUBMIT).click().run()
+    assert any('34.1%' in m.value for m in at.markdown if '<div class="pw-big">' in m.value)
+    monkeypatch.setattr(graph, 'run', graph_down)   # a later redraw needs no graph: the result stays on screen
+    at.run()
+    assert not at.exception and any('34.1%' in m.value for m in at.markdown)
 
 
 def test_choosing_other_models_changes_the_panels(fake):

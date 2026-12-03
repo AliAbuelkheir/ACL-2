@@ -13,12 +13,15 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-from assistant import explain, llm, pipeline, predictor, subgraph
+from assistant import explain, graph, llm, pipeline, predictor, subgraph
 from assistant.caveats import caveats_for
 from assistant.entities import name
 from assistant.session import Session
 
 CHAT, PREDICT = 'Chat assistant', 'Podium prediction'
+
+GRAPH_DOWN = ("⚠️ I can't reach the Formula 1 knowledge graph right now, so I can't answer this. Nothing was made up. "
+              "Please try again in a minute. (Running the app yourself? Check that the Neo4j Aura instance is running.)")
 
 st.set_page_config(page_title='PitWall - F1 assistant', page_icon='🏁', layout='wide')
 
@@ -217,14 +220,18 @@ def chat_view():
 def process(message):
     st.session_state.history.append({'role': 'user', 'text': message})
     models = [st.session_state.chosen_model_a, st.session_state.chosen_model_b]
-    with st.status('Working on your question...', expanded=False) as status:
-        turn = pipeline.handle(st.session_state.session, message, models,
-                               progress=lambda text: status.update(label=text))
-        status.update(label='Done', state='complete')
+    try:
+        with st.status('Working on your question...', expanded=False) as status:
+            turn = pipeline.handle(st.session_state.session, message, models,
+                                   progress=lambda text: status.update(label=text))
+            status.update(label='Done', state='complete')
+        if turn['kind'] == 'prediction':
+            start_chat_prediction(turn)
+            st.session_state.goto = PREDICT
+    except graph.ERRORS:
+        # the database is paused or unreachable: say so instead of showing a Python error; asking again retries
+        turn = {'kind': 'db_error', 'text': GRAPH_DOWN}
     st.session_state.history.append(dict(turn, role='assistant'))
-    if turn['kind'] == 'prediction':
-        start_chat_prediction(turn)
-        st.session_state.goto = PREDICT
     st.rerun()
 
 
@@ -255,6 +262,8 @@ def show_turn(turn, index, latest):
             st.markdown('🚫 ' + turn['text'])
         elif kind == 'rephrase':
             st.markdown('🔁 ' + turn['text'])
+        elif kind == 'db_error':
+            st.error(turn['text'])
         elif kind == 'prediction':
             context = st.session_state.prediction_context or {}
             label = (context.get('info') or {}).get('race', 'the race')
@@ -355,9 +364,14 @@ def prediction_view():
     result = st.session_state.prediction_result
     values = prediction_form(context, result)
     if values is not None:
-        run_prediction(context, values)
+        try:
+            run_prediction(context, values)
+        except graph.ERRORS:
+            st.session_state.prediction_result = {'db_error': True}   # pressing the button again retries
         st.rerun()   # redraw, so every field shows its new source ("You entered") straight away
-    if result and result.get('errors'):
+    if result and result.get('db_error'):
+        st.error(GRAPH_DOWN)
+    elif result and result.get('errors'):
         show_errors(result['errors'])
     elif result:
         show_prediction(context, result)
@@ -434,8 +448,10 @@ def run_prediction(context, values):
         model = st.session_state.get('chosen_explain_model', llm.DEFAULT_MODELS[0])
         explanation = explain.explain(info, prediction, contributions, base, facts, model)
         lime = predictor.lime_weights(values).as_list()   # kept as data; the chart is drawn fresh each time
+        # read once here, so redrawing the result never needs the graph again
+        actual = predictor.actual_result(context['driver_id'], context['race_id']) if context['driver_id'] else None
     st.session_state.prediction_result = {'prediction': prediction, 'contributions': contributions, 'base': base,
-                                          'facts': facts, 'explanation': explanation, 'lime': lime,
+                                          'facts': facts, 'explanation': explanation, 'lime': lime, 'actual': actual,
                                           'defaults': sum(s == 'default' for s in context['sources'].values())}
 
 
@@ -463,7 +479,7 @@ def show_prediction(context, result):
     with three:
         # kept visually apart from the prediction: its own heading, a muted colour and a side rule
         st.markdown('<div class="pw-actual-card"><b>Actual result</b> (what really happened)</div>', unsafe_allow_html=True)
-        actual = predictor.actual_result(context['driver_id'], context['race_id']) if context['driver_id'] else None
+        actual = result['actual']
         if actual:
             finish = '🏁 P%s' % actual['position'] if actual['position'] else '🏁 not classified'
             st.markdown('<div class="pw-actual-card"><div class="pw-big"><span class="pw-actual">%s</span></div></div>' % finish,

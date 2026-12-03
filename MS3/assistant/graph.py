@@ -11,8 +11,12 @@ read-only guarantee comes from the READ transactions, not from the
 account's permissions. See the README.
 """
 from neo4j import GraphDatabase, RoutingControl
+from neo4j.exceptions import DriverError, Neo4jError
 
 from assistant import config
+
+# what a graph outage raises: database paused or unreachable (DriverError), login refused (Neo4jError)
+ERRORS = (DriverError, Neo4jError)
 
 _driver = None
 
