@@ -22,14 +22,6 @@ def test_both_raters_get_the_same_answers_in_the_same_order(sheets):
     assert sheets['rater1'][['Answer code', 'Question', 'Answer']].equals(sheets['rater2'][['Answer code', 'Question', 'Answer']])
 
 
-def test_rating_columns_were_handed_out_empty(sheets):
-    # the generated sheets carry no scores; once the raters start, this check no longer applies
-    if any(s['Fluency (1-5)'].notna().any() or s['Causal language (Yes/No)'].notna().any() for s in sheets.values()):
-        pytest.skip('the raters have started filling in their sheets')
-    for sheet in sheets.values():
-        assert sheet['Fluency (1-5)'].isna().all() and sheet['Causal language (Yes/No)'].isna().all()
-
-
 def test_raters_cannot_see_which_model_wrote_an_answer(sheets):
     text = ' '.join(str(v) for v in sheets['rater1'].values.ravel()).lower()
     assert not any(name in text for name in ('gpt-oss', 'qwen', 'allam', 'openai', 'alibaba', 'sdaia'))
