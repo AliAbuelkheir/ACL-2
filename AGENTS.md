@@ -8,6 +8,10 @@ All code goes in Jupyter notebook cells (`.ipynb`). The notebook must run top to
 
 Read from `MS1/data/raw`, which stays read-only. Save cleaned copies elsewhere.
 
+### MS3 exception
+
+MS3 is a Streamlit app, so its app code lives in small plain `.py` modules under `MS3/assistant/`, with tests in `MS3/tests/`. Model export and all evaluation stay in notebooks under `MS3/notebooks/`. The junior style below still applies to the modules: short functions, plain names, few abstractions.
+
 ## Junior developer style
 
 - **Inspect, then fix.** Look at a problem in one cell, fix it in the next, then look again to confirm. `df.isna().sum()` comes before `fillna` or `dropna`. `df.duplicated().sum()` comes before `drop_duplicates`. `df.dtypes` comes before a cast.

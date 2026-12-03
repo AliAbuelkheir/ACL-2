@@ -1,0 +1,37 @@
+question,label
+How many points did Fernando Alonso collect in 2012?,driver_season_stats
+What's Sebastian Vettel's total number of race wins in 2011?,driver_season_stats
+How many podium finishes did Valtteri Bottas record across his career?,driver_season_stats
+How many times has Verstappen won at Zandvoort?,driver_circuit_record
+What's Leclerc's average finishing position at Monaco?,driver_circuit_record
+Did Jenson Button ever win at Suzuka?,driver_circuit_record
+What percentage of Alpine's entries were classified in 2022?,constructor_reliability
+How often did Lotus F1 cars reach the finish between 2012 and 2015?,constructor_reliability
+Was McLaren reliable in 2017?,constructor_reliability
+How many points did Williams score in 2014?,constructor_season_stats
+How many races did Brawn win in 2009?,constructor_season_stats
+How many podiums did Ferrari get between 2000 and 2004?,constructor_season_stats
+Who came out ahead more often between Alonso and Massa at Ferrari?,head_to_head
+Compare Rosberg against Hamilton at Mercedes.,head_to_head
+Was Gasly or Ocon ahead more often at Alpine?,head_to_head
+Who won the 2021 Turkish Grand Prix?,race_result
+Who finished on the podium at the 2010 Korean Grand Prix?,race_result
+Who was third in the 2015 Mexican Grand Prix?,race_result
+Where is the Hungaroring located?,circuit_info
+How many Grands Prix has Suzuka hosted?,circuit_info
+What country is Interlagos in?,circuit_info
+How many pole positions did Ayrton Senna take in 1989?,qualifying
+Which driver made up the most places from the grid in the 2016 Brazilian Grand Prix?,qualifying
+How many Q3 appearances did Sainz have in 2023?,qualifying
+What was the quickest pit stop of the 2022 Dutch Grand Prix?,pit_stops
+How many pit stops per driver were there on average at the 2019 German Grand Prix?,pit_stops
+Which driver had the fastest stop at the 2021 Monaco Grand Prix?,pit_stops
+How many rounds were in the 2019 championship?,season_overview
+How many drivers competed in 1975?,season_overview
+How many teams entered the 2000 season?,season_overview
+What is the weather forecast for Silverstone this weekend?,out_of_scope
+How much does a Formula 1 team principal earn?,out_of_scope
+Who won the Tour de France in 2019?,out_of_scope
+Predict Piastri at the 2024 Monaco Grand Prix.,podium_prediction
+What are the odds of Hamilton finishing on the podium in Las Vegas 2024?,podium_prediction
+Will Russell make the podium at the 2024 Brazilian Grand Prix?,podium_prediction

@@ -1,0 +1,7 @@
+                           rule-based  embedding
+accuracy                        0.958      0.778
+correct                        69.000     56.000
+wrong (confident)               3.000      1.000
+unsure (asks to rephrase)       0.000     15.000
+accuracy when it answers        0.958      0.982
+mean latency (ms)              72.362    214.193

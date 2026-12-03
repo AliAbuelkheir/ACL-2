@@ -1,0 +1,17 @@
+# secrets: API keys and the Neo4j password live here, never in git
+.env
+
+# local Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# per-turn logs written by the app
+MS3/logs/
+
+# course materials (milestone description, lab manuals): never published with the repository
+MS3/docs/resources/
+
+# a third-party plugin cloned locally, not part of the project
+data-science-claude-skills/
