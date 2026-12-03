@@ -123,6 +123,7 @@ def handle(session, message, models, few_shot=False, progress=no_progress):
     'answer', 'no_data', 'clarify', 'refusal', 'rephrase', 'prediction', 'limitation'."""
     turn = understand(session, message, progress)
     if turn['kind'] != 'ready':
+        log.log_turn(log.other_turn_record(message, turn))   # refusals, clarifications, limitations... are turns too
         return turn
 
     # the same question, entities and rows for every model

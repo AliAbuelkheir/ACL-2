@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-from assistant import explain, graph, llm, pipeline, predictor, subgraph
+from assistant import explain, graph, llm, log, pipeline, predictor, subgraph
 from assistant.caveats import caveats_for
 from assistant.entities import name
 from assistant.session import Session
@@ -231,6 +231,7 @@ def process(message):
     except graph.ERRORS:
         # the database is paused or unreachable: say so instead of showing a Python error; asking again retries
         turn = {'kind': 'db_error', 'text': GRAPH_DOWN}
+        log.log_turn(log.other_turn_record(message, turn))   # the error details are not logged
     st.session_state.history.append(dict(turn, role='assistant'))
     st.rerun()
 

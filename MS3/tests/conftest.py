@@ -19,6 +19,13 @@ def graph_fingerprint():
     return nodes, rels, values, schema, tokens
 
 
+@pytest.fixture(autouse=True)
+def log_to_a_temporary_file(tmp_path, monkeypatch):
+    # turns made by the tests must not end up in the real log (logs/turns.jsonl)
+    from assistant import log
+    monkeypatch.setattr(log, 'LOG_FILE', tmp_path / 'turns.jsonl')
+
+
 @pytest.fixture(scope='session', autouse=True)
 def graph_is_unchanged_by_the_tests():
     # snapshot before any test runs, compare after the last one

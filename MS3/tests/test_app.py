@@ -3,13 +3,14 @@
 The language model is replaced by a fake (so the tests are fast, repeatable and can
 simulate an outage); the graph, the classifier, the session and the predictor are real.
 """
+import json
 from pathlib import Path
 
 import pytest
 from neo4j.exceptions import ServiceUnavailable
 from streamlit.testing.v1 import AppTest
 
-from assistant import graph, llm
+from assistant import config, graph, llm, log
 
 APP = str(Path(__file__).resolve().parents[1] / 'app.py')
 SUBMIT = 'FormSubmitter:prediction_form-Predict podium chance'
@@ -249,6 +250,37 @@ def test_graph_outage_in_the_prediction_shows_a_friendly_message_and_a_retry_wor
     monkeypatch.setattr(graph, 'run', graph_down)   # a later redraw needs no graph: the result stays on screen
     at.run()
     assert not at.exception and any('34.1%' in m.value for m in at.markdown)
+
+
+def logged():
+    return [json.loads(line) for line in open(log.LOG_FILE, encoding='utf-8')]
+
+
+def test_every_kind_of_turn_is_logged_without_secrets(fake, monkeypatch):
+    # MS3 3.b: "Log every turn"; before, only answered turns were written
+    at = open_app()
+    for message in ['How many podiums did Leclerc get in 2022?',                       # answer (one line per model)
+                    'Who is the best footballer in the world?',                        # refusal
+                    'How many wins does Schumacher have?',                             # clarification
+                    'How many races did Vettel win at Ferrari?',                       # limitation
+                    'What was the fastest pit stop at the 1990 Monaco Grand Prix?',    # no data
+                    'Predict Norris at the 2024 Miami Grand Prix']:                    # prediction hand-over
+        at = ask(at, message)
+    at.radio[0].set_value('Chat assistant').run()
+    monkeypatch.setattr(graph, 'run', graph_down)
+    at = ask(at, 'How many points did Ferrari score in 2023?')                         # database error
+
+    records = logged()
+    kinds = [r['kind'] for r in records]
+    assert kinds == ['answer', 'answer', 'refusal', 'clarify', 'limitation', 'no_data', 'prediction', 'db_error']
+    assert all(field in r for r in records for field in log.FIELDS)
+    no_data = records[5]
+    assert no_data['template'] == 'race_fastest_pit_stops' and no_data['results'] == [] and no_data['cypher']
+    assert records[2]['model'] is None and "I don't have the knowledge" in records[2]['answer']
+    text = open(log.LOG_FILE, encoding='utf-8').read()
+    for secret in [config.NEO4J_PASSWORD, config.GROQ_API_KEY]:
+        assert secret and secret not in text
+    assert 'simulated outage' not in text   # no driver error details
 
 
 def test_choosing_other_models_changes_the_panels(fake):
